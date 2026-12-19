@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Turn app screenshots into an animated click-by-click tutorial player with zoom, cursor, numbered highlights, captions and in-browser MP4 export.",
   "author": {
-    "name": "AxonStreamAI"
+    "name": "haroonbuilds"
   },
   "license": "MIT",
   "keywords": [
@@ -13,6 +13,6 @@
     "walkthrough",
     "mp4"
   ],
-  "homepage": "https://github.com/AxonStreamAI/clicktour",
-  "repository": "https://github.com/AxonStreamAI/clicktour"
+  "homepage": "https://github.com/HaroonBadshahAI/clicktour",
+  "repository": "https://github.com/HaroonBadshahAI/clicktour"
 }

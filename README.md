@@ -19,7 +19,7 @@ Selected scenes from the same sample tutorial: board tour, click highlight, form
 ## Install
 
 ```
-/plugin marketplace add AxonStreamAI/clicktour
+/plugin marketplace add HaroonBadshahAI/clicktour
 /plugin install clicktour@clicktour-marketplace
 ```
 
@@ -73,7 +73,7 @@ See PRIVACY.md for details.
 | Export runs out of memory | Export per part instead of the whole project, or lower the quality setting. |
 | Missing tools | Run `check_env.py` and install what it lists. |
 
-More in the skill's troubleshooting reference. Open an issue for anything else: https://github.com/AxonStreamAI/clicktour/issues
+More in the skill's troubleshooting reference. Open an issue for anything else: https://github.com/HaroonBadshahAI/clicktour/issues
 
 ## Support and security
 Support: GitHub Issues. Security reports: see SECURITY.md. Maintenance and policy notes: see COMPLIANCE.md.

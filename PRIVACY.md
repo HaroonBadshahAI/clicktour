@@ -13,4 +13,4 @@ Effective 2026-12-20. Applies to the clicktour plugin.
 
 **Sensitive content:** screenshots can contain personal or confidential data. Review tutorials before sharing, and blank out sensitive fields in the screenshots first.
 
-**Contact:** open an issue at https://github.com/AxonStreamAI/clicktour/issues. Changes to this policy are recorded in CHANGELOG.md.
+**Contact:** open an issue at https://github.com/HaroonBadshahAI/clicktour/issues. Changes to this policy are recorded in CHANGELOG.md.
