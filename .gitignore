@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+out/
+check/
+maps/
+test_out.mp4
+*.zip

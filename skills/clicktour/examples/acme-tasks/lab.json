@@ -1,0 +1,477 @@
+{
+ "brand": {
+  "project": "Template lab (generic sample UI, no real product)",
+  "name": "Acme",
+  "letter": "A",
+  "accent": "#7A28F6",
+  "accent2": "#3028F6",
+  "bg": "#F6F6F8",
+  "bgStyle": "aurora",
+  "templateLabels": true
+ },
+ "clips": [
+  {
+   "id": "01_input_typing",
+   "type": "input_typing",
+   "dur": 9,
+   "props": {},
+   "note": "lab · type into a field"
+  },
+  {
+   "id": "02_toggle_switch",
+   "type": "toggle_switch",
+   "dur": 10,
+   "props": {},
+   "note": "lab · flip switches"
+  },
+  {
+   "id": "03_click_demo",
+   "type": "click_demo",
+   "dur": 8,
+   "props": {
+    "variant": "button"
+   },
+   "note": "lab · button press"
+  },
+  {
+   "id": "04_click_demo",
+   "type": "click_demo",
+   "dur": 8,
+   "props": {
+    "variant": "dropdown",
+    "title": "Pick from a *dropdown*",
+    "kicker": "CHOOSE"
+   },
+   "note": "lab · dropdown choice"
+  },
+  {
+   "id": "05_click_demo",
+   "type": "click_demo",
+   "dur": 8,
+   "props": {
+    "variant": "checkbox",
+    "title": "Tick a *checkbox*",
+    "kicker": "CHECK IT"
+   },
+   "note": "lab · checkbox"
+  },
+  {
+   "id": "06_logo_reveal",
+   "type": "logo_reveal",
+   "dur": 8,
+   "props": {},
+   "note": "lab · logo and icons"
+  },
+  {
+   "id": "07_ui_elements",
+   "type": "ui_elements",
+   "dur": 11,
+   "props": {},
+   "note": "lab · browser window"
+  },
+  {
+   "id": "08_title_card",
+   "type": "title_card",
+   "dur": 7,
+   "note": "showcase · title_card",
+   "props": {
+    "kicker": "GETTING STARTED",
+    "title": "Meet *Acme Tasks*",
+    "sub": "A two-minute tour of what you can do.",
+    "chips": [
+     "Plan",
+     "Assign",
+     "Ship"
+    ]
+   }
+  },
+  {
+   "id": "09_section_card",
+   "type": "section_card",
+   "dur": 4,
+   "note": "showcase · section_card",
+   "props": {
+    "num": "02",
+    "kicker": "PART TWO",
+    "title": "The *board*",
+    "sub": "Drag, drop, done."
+   }
+  },
+  {
+   "id": "10_device_showcase",
+   "type": "device_showcase",
+   "dur": 10,
+   "note": "showcase · device_showcase",
+   "props": {
+    "kicker": "THE TOUR",
+    "title": "See the board *in action*",
+    "sub": "Everything your team is working on, in one view.",
+    "src": "img/board.png",
+    "w": 1440,
+    "h": 900,
+    "mockup": "laptop",
+    "chips": [
+     {
+      "label": "Columns",
+      "y": 0.3
+     },
+     {
+      "label": "Cards",
+      "y": 0.55
+     }
+    ]
+   }
+  },
+  {
+   "id": "11_device_showcase",
+   "type": "device_showcase",
+   "dur": 8,
+   "note": "showcase · device_showcase",
+   "props": {
+    "kicker": "WEB",
+    "title": "Runs in *any browser*",
+    "src": "img/newtask.png",
+    "w": 1440,
+    "h": 900,
+    "mockup": "browser",
+    "bg": "grid",
+    "chips": [
+     {
+      "label": "New task",
+      "y": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "12_feature_grid",
+   "type": "feature_grid",
+   "dur": 9,
+   "note": "showcase · feature_grid",
+   "props": {
+    "kicker": "WHAT YOU GET",
+    "title": "Everything *in one place*",
+    "bg": "dots",
+    "tiles": [
+     {
+      "icon": "bolt",
+      "name": "Fast",
+      "desc": "Capture a task in two seconds."
+     },
+     {
+      "icon": "shield",
+      "name": "Safe",
+      "desc": "Your data stays yours."
+     },
+     {
+      "icon": "star",
+      "name": "Simple",
+      "desc": "No setup, no training."
+     },
+     {
+      "icon": "chat",
+      "name": "Together",
+      "desc": "Comment right on the card."
+     },
+     {
+      "icon": "timer",
+      "name": "On time",
+      "desc": "Due dates that nudge you."
+     },
+     {
+      "icon": "rocket",
+      "name": "Ship",
+      "desc": "Close the loop with one click."
+     }
+    ]
+   }
+  },
+  {
+   "id": "13_stat_counter",
+   "type": "stat_counter",
+   "dur": 7,
+   "note": "showcase · stat_counter",
+   "props": {
+    "kicker": "BY THE NUMBERS",
+    "title": "Why teams *switch*",
+    "bg": "spotlight",
+    "stats": [
+     {
+      "value": 3,
+      "suffix": "x",
+      "label": "faster planning"
+     },
+     {
+      "value": 98,
+      "suffix": "%",
+      "label": "tasks closed on time"
+     },
+     {
+      "value": 12400,
+      "label": "teams onboard"
+     }
+    ]
+   }
+  },
+  {
+   "id": "14_timeline",
+   "type": "timeline",
+   "dur": 10,
+   "note": "showcase · timeline",
+   "props": {
+    "kicker": "ROADMAP",
+    "title": "From zero to *shipped*",
+    "bg": "waves",
+    "items": [
+     {
+      "time": "DAY 1",
+      "label": "Install",
+      "sub": "Download and sign in"
+     },
+     {
+      "time": "DAY 2",
+      "label": "Build",
+      "sub": "Your first board"
+     },
+     {
+      "time": "DAY 3",
+      "label": "Invite",
+      "sub": "Add your team"
+     },
+     {
+      "time": "DAY 4",
+      "label": "Ship",
+      "sub": "Close the sprint"
+     }
+    ]
+   }
+  },
+  {
+   "id": "15_terminal",
+   "type": "terminal",
+   "dur": 14,
+   "note": "showcase · terminal",
+   "props": {
+    "kicker": "THE CLI",
+    "title": "Three commands",
+    "caption": "Install, sign in, run.",
+    "lines": [
+     {
+      "cmd": "npm i -g acme-cli",
+      "out": [
+       "added 1 package in 2s"
+      ]
+     },
+     {
+      "cmd": "acme login",
+      "out": [
+       "✓ Logged in as you@team.com"
+      ]
+     },
+     {
+      "cmd": "acme tasks --today",
+      "out": [
+       "# 3 tasks due today",
+       "! 1 overdue"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "16_compare_slider",
+   "type": "compare_slider",
+   "dur": 9,
+   "note": "showcase · compare_slider",
+   "props": {
+    "kicker": "COMPARE",
+    "title": "Board *vs* settings",
+    "a": {
+     "src": "img/board.png",
+     "w": 1440,
+     "h": 900
+    },
+    "b": {
+     "src": "img/settings.png",
+     "w": 1440,
+     "h": 900
+    },
+    "labelA": "BOARD",
+    "labelB": "SETTINGS"
+   }
+  },
+  {
+   "id": "17_tip_card",
+   "type": "tip_card",
+   "dur": 6,
+   "note": "showcase · tip_card",
+   "props": {
+    "kind": "pro",
+    "title": "Press *N* for a new task",
+    "body": "Works from any screen, so you never leave your flow."
+   }
+  },
+  {
+   "id": "18_tip_card",
+   "type": "tip_card",
+   "dur": 5,
+   "note": "showcase · tip_card",
+   "props": {
+    "kind": "warning",
+    "title": "Archived boards are read-only",
+    "body": "Restore a board before you edit it."
+   }
+  },
+  {
+   "id": "19_checklist",
+   "type": "checklist",
+   "dur": 10,
+   "note": "showcase · checklist",
+   "props": {
+    "kicker": "BEFORE YOU START",
+    "title": "What you *need*",
+    "items": [
+     {
+      "text": "An account",
+      "sub": "Free to start"
+     },
+     {
+      "text": "The app installed",
+      "sub": "Mac, Windows or web"
+     },
+     {
+      "text": "Five minutes",
+      "sub": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "20_hyper_caption",
+   "type": "hyper_caption",
+   "dur": 3.5,
+   "note": "showcase · hyper_caption",
+   "props": {
+    "text": "Click *New task* and type it",
+    "style": "blur",
+    "pos": "center"
+   }
+  },
+  {
+   "id": "21_hyper_caption",
+   "type": "hyper_caption",
+   "dur": 3.5,
+   "note": "showcase · hyper_caption",
+   "props": {
+    "text": "Click *New task* and type it",
+    "style": "karaoke",
+    "pos": "center"
+   }
+  },
+  {
+   "id": "22_hyper_caption",
+   "type": "hyper_caption",
+   "dur": 3.5,
+   "note": "showcase · hyper_caption",
+   "props": {
+    "text": "Click *New task* and type it",
+    "style": "box",
+    "pos": "center"
+   }
+  },
+  {
+   "id": "23_ui_walk",
+   "type": "ui_walk",
+   "dur": 9,
+   "note": "showcase · ui_walk",
+   "props": {
+    "kicker": "PART 03",
+    "title": "Caption *dark*",
+    "winTitle": "Acme",
+    "credit": "Sample app · mock UI",
+    "layout": "focus",
+    "capStyle": "dark",
+    "enter": "rise",
+    "steps": [
+     {
+      "src": "img/board.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Open the board",
+      "sub": "Your columns live here",
+      "focus": {
+       "x": 40,
+       "y": 120,
+       "w": 500,
+       "h": 400
+      },
+      "cursor": true,
+      "click": true
+     },
+     {
+      "src": "img/newtask.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Add a task",
+      "sub": "Type a title",
+      "focus": {
+       "x": 200,
+       "y": 150,
+       "w": 500,
+       "h": 300
+      },
+      "cursor": true,
+      "click": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "24_ui_walk",
+   "type": "ui_walk",
+   "dur": 9,
+   "note": "showcase · ui_walk",
+   "props": {
+    "kicker": "PART 03",
+    "title": "Caption *pill*",
+    "winTitle": "Acme",
+    "credit": "Sample app · mock UI",
+    "layout": "focus",
+    "capStyle": "pill",
+    "enter": "zoom",
+    "steps": [
+     {
+      "src": "img/board.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Open the board",
+      "sub": "Your columns live here",
+      "focus": {
+       "x": 40,
+       "y": 120,
+       "w": 500,
+       "h": 400
+      },
+      "cursor": true,
+      "click": true
+     },
+     {
+      "src": "img/newtask.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Add a task",
+      "sub": "Type a title",
+      "focus": {
+       "x": 200,
+       "y": 150,
+       "w": 500,
+       "h": 300
+      },
+      "cursor": true,
+      "click": true
+     }
+    ]
+   }
+  }
+ ]
+}

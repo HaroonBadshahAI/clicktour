@@ -1,0 +1,112 @@
+<style>
+#xdlg{position:fixed;inset:0;background:rgba(8,9,12,.72);display:none;place-items:center;z-index:60;padding:16px}
+#xdlg.on{display:grid}
+#xbox{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#xbox h3{margin:0 0 4px;font-size:18px}#xbox p{margin:0 0 14px;color:var(--muted);font-size:13px}
+#xbox label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px}
+#xbox select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+#xbox .chk{display:flex;gap:8px;align-items:center;margin:12px 0 0;color:var(--text);font-size:13px}
+#xbox .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+#xbox .xb{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+#xbox .xb.pri{background:linear-gradient(135deg,var(--ui),var(--ui2));border-color:transparent;color:#fff}
+#xbox .xb[disabled]{opacity:.45;cursor:default}
+#xprog{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:16px;display:none}
+#xprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ui),var(--ui2))}
+#xmsg{margin-top:10px;font-size:13px;color:var(--muted);min-height:20px}
+#xmsg.err{color:#ff9a8a}
+.xopen{margin-left:0}
+</style>
+<div id="xdlg" role="dialog" aria-modal="true" aria-labelledby="xt"><div id="xbox">
+ <h3 id="xt">Export MP4 (HD 1080p)</h3>
+ <p>Renders the clips frame by frame in your browser and encodes H.264 video at 1920×1080, 30 fps. Nothing is uploaded. Keep this tab open and visible while it runs.</p>
+ <label for="xscope">What to export</label><select id="xscope"></select>
+ <label for="xq">Quality</label>
+ <select id="xq"><option value="6000000">HD 1080p · Standard (6 Mbps)</option><option value="10000000">HD 1080p · High (10 Mbps)</option><option value="16000000">HD 1080p · Maximum (16 Mbps)</option></select>
+ <div class="chk"><input type="checkbox" id="xov" checked><label for="xov" style="margin:0;color:var(--text)">Include overlay clips (shown on the light background, no transparency in MP4)</label></div>
+ <div id="xinfo" style="margin-top:12px;font-size:13px;color:var(--muted)"></div>
+ <div id="xprog"><i></i></div><div id="xmsg" role="status"></div>
+ <div class="row"><button class="xb pri" id="xgo">Start export</button><button class="xb" id="xsave" hidden>Save MP4</button><button class="xb" id="xclose">Close</button></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
+<script>
+(()=>{
+const FPS=30,W=1920,H=1080;
+let busy=false,cancel=false,outBlob=null,outName='';
+const q=s=>document.querySelector(s);
+const partOf=c=>{const m=/^(\d\d)/.exec(c.id);return m?m[1]:null};
+const isOv=c=>!!T[c.type]?.alpha;
+function list(){const scope=q('#xscope').value,ov=q('#xov').checked;let l=scope==='cur'?[cur]:scope==='all'?PRJ.clips.slice():PRJ.clips.filter(c=>partOf(c)===scope);return ov?l:l.filter(c=>!isOv(c))}
+function frames(l){return l.reduce((a,c)=>a+Math.round(c.dur*FPS),0)}
+function fmtT(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function info(){const l=list(),f=frames(l),br=+q('#xq').value,mb=f/FPS*br/8/1e6;
+ q('#xinfo').textContent=l.length+' clip'+(l.length===1?'':'s')+' · '+fmtT(f/FPS)+' of video · about '+Math.round(mb)+' MB'+(mb>350?' · large: export one Part at a time if the tab runs short of memory':'');q('#xgo').disabled=busy||!l.length}
+function fillScope(){const parts=[...new Set(PRJ.clips.map(partOf).filter(Boolean))].sort();
+ q('#xscope').innerHTML='<option value="cur">This clip only ('+esc(cur.id)+')</option>'+parts.map(p=>'<option value="'+p+'">Part '+p+'</option>').join('')+'<option value="all">The whole project ('+PRJ.clips.length+' clips)</option>';info()}
+const msg=(t,e)=>{const m=q('#xmsg');m.textContent=t;m.className=e?'err':''};
+const css=()=>[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+/* the part of every frame that never changes is built once per export */
+let HEAD='';const SRC=new Map();
+const head=()=>encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:'+W+'px;height:'+H+'px;overflow:hidden"><style><![CDATA['+css().replace(/\]\]>/g,']]&gt;')+']]></style>');
+/* only the moving part of a frame is encoded again; screenshots are swapped in already encoded */
+function svgUrl(){const n=stage.cloneNode(true);n.style.transform='none';n.style.left='0';n.style.top='0';
+ let x=new XMLSerializer().serializeToString(n);
+ const srcs=[...new Set([...stage.querySelectorAll('img')].map(i=>i.getAttribute('src')))];
+ srcs.forEach((s,i)=>{x=x.split(s).join('__tmgimg'+i+'__')});
+ let body=encodeURIComponent(x+'</div></foreignObject></svg>');
+ srcs.forEach((s,i)=>{let e=SRC.get(s);if(!e)SRC.set(s,e=encodeURIComponent(s));body=body.split('__tmgimg'+i+'__').join(e)});
+ return 'data:image/svg+xml;charset=utf-8,'+HEAD+body}
+/* an SVG image cannot load files, so a screenshot that is not embedded would export as a blank box */
+function checkImages(){const bad=[...stage.querySelectorAll('img')].find(i=>!/^data:/.test(i.getAttribute('src')||'')||!(i.complete&&i.naturalWidth));
+ if(bad)throw Error('clip "'+cur.id+'" uses a screenshot that is not embedded. Add it under Edit → Project, or rebuild the page with build_preview.py.')}
+/* large exports go straight to a file when the browser allows it, instead of being held in memory */
+async function pickFile(mb,name){if(mb<=(window.__diskMB??200)||!window.showSaveFilePicker||window.claude)return null;
+ try{const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:'MP4 video',accept:{'video/mp4':['.mp4']}}]});return await h.createWritable()}
+ catch(e){if(e.name==='AbortError')throw Error('cancelled');return null}}
+async function snap(ctx){const im=new Image();im.src=svgUrl();await im.decode();ctx.drawImage(im,0,0,W,H)}
+async function run(toDisk){
+ if(busy)return;const l=list();if(!l.length)return;
+ if(typeof VideoEncoder==='undefined'||typeof Mp4Muxer==='undefined'){msg('This browser cannot encode video here. Open the page in desktop Chrome or Edge.',1);return}
+ busy=true;cancel=false;outBlob=null;let file=null;q('#xsave').hidden=true;q('#xgo').textContent='Cancel';q('#xgo').disabled=false;q('#xprog').style.display='block';
+ const was={cur,playing};playing=false;
+ const total=frames(l),br=+q('#xq').value;let n=0,failure=null,t0=performance.now();
+ try{
+  const sc=q('#xscope').value;outName='Tutorial_'+(sc==='all'?'Full_Project':sc==='cur'?l[0].id:'Part_'+sc)+'_1080p.mp4';
+  if(toDisk)file=await pickFile(total/FPS*br/8/1e6,outName);
+  await document.fonts.ready;HEAD=head();SRC.clear();
+  const muxer=new Mp4Muxer.Muxer({target:file?new Mp4Muxer.FileSystemWritableFileStreamTarget(file):new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:file?false:'in-memory'});
+  const enc=new VideoEncoder({output:(c,m)=>muxer.addVideoChunk(c,m),error:e=>{failure=e}});
+  let cfg=null;for(const codec of ['avc1.640028','avc1.4d0028','avc1.42001f']){const c={codec,width:W,height:H,bitrate:br,framerate:FPS,avc:{format:'avc'}};try{const s=await VideoEncoder.isConfigSupported(c);if(s.supported){cfg=s.config||c;break}}catch(e){}}
+  if(!cfg)throw Error('This browser has no H.264 encoder. Use desktop Chrome or Edge.');
+  enc.configure(cfg);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d',{alpha:false});
+  for(const c of l){
+   load(c);stage.className='full';stage.style.transform='none';await Promise.all([...stage.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));await new Promise(r=>setTimeout(r,60));checkImages();
+   const N=Math.round(c.dur*FPS);
+   for(let i=0;i<N;i++){
+    if(cancel)throw Error('cancelled');if(failure)throw failure;
+    upd(i/FPS);ctx.fillStyle=PRJ.brand.bg||'#F7F7F6';ctx.fillRect(0,0,W,H);await snap(ctx);
+    const vf=new VideoFrame(cv,{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)});
+    enc.encode(vf,{keyFrame:n%60===0});vf.close();n++;
+    while(enc.encodeQueueSize>8){await new Promise(r=>setTimeout(r,4))}
+    if(n%6===0){const el=(performance.now()-t0)/1000,eta=el/n*(total-n);q('#xprog i').style.width=(n/total*100)+'%';msg('Clip '+(l.indexOf(c)+1)+' of '+l.length+' ('+c.id+') · '+Math.round(n/total*100)+'% · about '+fmtT(eta)+' left');await new Promise(r=>setTimeout(r,0))}
+   }
+  }
+  await enc.flush();enc.close();muxer.finalize();
+  q('#xprog i').style.width='100%';
+  if(file){await file.close();file=null;msg('Done. Saved '+outName+' · '+fmtT(total/FPS)+'.')}
+  else{outBlob=new Blob([muxer.target.buffer],{type:'video/mp4'});msg('Done. '+(outBlob.size/1e6).toFixed(1)+' MB · '+fmtT(total/FPS)+'. Press Save MP4.');q('#xsave').hidden=false}
+ }catch(e){if(file){try{await file.abort()}catch(_){}}msg(e.message==='cancelled'?'Export cancelled.':'Export stopped: '+(e.message||e),e.message!=='cancelled')}
+ finally{busy=false;q('#xgo').textContent='Start export';info();playing=was.playing;load(was.cur);stage.style.transform='';fit();t0=performance.now()}
+}
+async function saveFile(){
+ if(!outBlob)return;let d=null;try{d=await window.claude?.use?.('downloads')}catch(e){}
+ if(d){try{await d.save({filename:outName,data:outBlob});msg('Saved '+outName);return}catch(e){if(e.code==='declined'){msg('Save cancelled. Press Save MP4 to try again.');return}msg('Could not save here ('+(e.code||'error')+'). Open the artifact in claude.ai or desktop Chrome.',1);return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download=outName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function open(){fillScope();q('#xmsg').textContent='';q('#xprog').style.display='none';q('#xdlg').classList.add('on');if(typeof VideoEncoder==='undefined'||typeof Mp4Muxer==='undefined'){msg('MP4 export needs a browser with video encoding (WebCodecs): Chrome or Edge on a computer, or Chrome on Android. You can still watch, scrub and edit here.',1);q('#xgo').disabled=true}}
+const btn=document.createElement('button');btn.className='b pri xopen';btn.textContent='⬇ Export MP4 (HD)';btn.onclick=open;(q('#xslot')||q('.bar')).appendChild(btn);
+q('#xgo').onclick=()=>busy?(cancel=true):run(true);q('#xsave').onclick=saveFile;
+q('#xclose').onclick=()=>{if(busy)cancel=true;q('#xdlg').classList.remove('on')};
+['#xscope','#xq','#xov'].forEach(s=>q(s).onchange=info);
+window.__exportTest=async(scope)=>{fillScope();q('#xscope').value=scope||'cur';info();await run();return outBlob};
+})();
+</script>

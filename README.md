@@ -1,0 +1,85 @@
+# Clicktour
+
+Turn app screenshots into an animated, click-by-click tutorial. No script and no screen recording needed. Claude studies each screen, works out the steps from what is visible, and builds scenes with zoom, a cursor, numbered highlights and captions.
+
+**You get:** one self-contained HTML player that works offline on desktop and phone, with in-browser 1080p MP4 export. Optional extras: rendered MP4/MOV clips for your video editor and suggested voice-over notes per scene.
+
+## Real output
+
+Everything below was rendered by this plugin from three screenshots of a fictional app ("Acme Tasks", included as a sample). Nothing is mocked up.
+
+![Animated walkthrough: clicking New task, naming it, assigning and setting a date](docs/demo-walkthrough.gif)
+
+![Animated hook scene](docs/demo-hook.gif)
+
+Selected scenes from the same sample tutorial: board tour, click highlight, form fields, settings toggle and recap.
+
+![Contact sheet of five scenes from the sample tutorial](docs/demo-scenes.jpg)
+
+## Install
+
+```
+/plugin marketplace add AxonStreamAI/clicktour
+/plugin install clicktour@clicktour-marketplace
+```
+
+Try it from a local folder first: `claude --plugin-dir ./clicktour-plugin`
+
+## Names
+- Marketplace: `clicktour-marketplace`
+- Plugin: `clicktour`
+- Skill: `clicktour` (loads when you ask for a tutorial from screenshots)
+- Command: `/make-tutorial` (also `/clicktour:make-tutorial`)
+
+## Example prompts
+1. "Here are 6 screenshots of our app's signup flow. Make a click-by-click tutorial from these screenshots."
+2. "Turn these settings screens into a short how-to, fast and punchy, for Shorts." (uses the `hyper` motion style)
+3. `/make-tutorial ./screens "Show a new user how to invite a teammate"`
+4. "Make a tutorial from these 2 screenshots and show the final report." (The plugin will not invent the report. It leaves a marked placeholder and tells you which screenshot is still missing.)
+
+## How it works
+1. Reads every screenshot and maps its controls (OCR plus visual checks).
+2. Orders the screens using evidence: file order, typed values carried over, dialogs opening, differences between shots.
+3. Builds a project file, checks that every highlight box sits on the control its label names, and validates the result.
+4. Delivers the HTML player. It reports which flow links were evidence-based, which were guesses, and which screenshots are missing.
+
+It is a deterministic renderer, not a generative model: it never creates images or video with AI. Every pixel of UI shown comes from your screenshots.
+
+## What it will not do
+- Invent results, numbers, reports or UI that the screenshots do not show.
+- Edit existing videos or design new interfaces.
+- Upload your screenshots anywhere.
+
+## Requirements
+- Required: Python 3 and Pillow.
+- Optional: numpy, OpenCV and tesseract (better screen reading); Playwright with Chromium and ffmpeg (rendered MP4/MOV clips and stills).
+- Check your setup: `python3 skills/clicktour/scripts/check_env.py`
+- MP4 export inside the player needs desktop Chrome or Edge (or Chrome on Android). Other browsers can still play, scrub and edit.
+
+## What the plugin runs, reads and sends
+- Runs local Python scripts on the images you provide, and Chromium through Playwright if you ask for rendered clips.
+- Reads only the screenshots and project files you point it at.
+- Network: none by the plugin itself. The generated player is fully offline (fonts, video encoder and screenshots are embedded). Installing optional Python packages uses your normal package index.
+- No hooks, no MCP servers, no background processes, no telemetry.
+
+See PRIVACY.md for details.
+
+## Troubleshooting
+| Problem | Fix |
+|---|---|
+| A highlight box is on the wrong control | Run the focus check from the skill, fix the reported box, re-run until no FAIL remains. |
+| OCR misses text on coloured buttons | Install OpenCV, or add the control by hand from the grid sheet. |
+| MP4 export button says unsupported | Open the player in desktop Chrome or Edge. |
+| Export runs out of memory | Export per part instead of the whole project, or lower the quality setting. |
+| Missing tools | Run `check_env.py` and install what it lists. |
+
+More in the skill's troubleshooting reference. Open an issue for anything else: https://github.com/AxonStreamAI/clicktour/issues
+
+## Support and security
+Support: GitHub Issues. Security reports: see SECURITY.md. Maintenance and policy notes: see COMPLIANCE.md.
+
+## Development
+`python3 -m unittest discover -s tests` checks the manifests, skill structure, sample project and that the bundled player is in sync. CI runs the same on every push. Behaviour cases are in `evals/evals.json`.
+
+## Licence
+MIT. Bundled fonts and the MP4 muxer are listed in THIRD-PARTY.md inside the skill folder. The sample app and its screenshots are fictional and made for this plugin.

@@ -1,0 +1,302 @@
+{
+ "brand": {
+  "project": "Getting started with Acme Tasks (sample)",
+  "name": "Acme",
+  "letter": "A",
+  "accent": "#3066ED",
+  "accent2": "#128CCF",
+  "bg": "#F6F7F6"
+ },
+ "clips": [
+  {
+   "id": "01a_hook",
+   "type": "kinetic",
+   "dur": 6.9,
+   "note": "Part 01 · hook line",
+   "props": {
+    "kicker": "WHAT IF PLANNING WAS THIS SIMPLE",
+    "lines": [
+     "Plan it.",
+     "Assign it.",
+     "*Ship it.*"
+    ],
+    "sub": "",
+    "size": 120
+   }
+  },
+  {
+   "id": "01b_board",
+   "type": "ui_walk",
+   "dur": 17.4,
+   "note": "Part 01 · tour of the board",
+   "props": {
+    "kicker": "PART 01 · THE BOARD",
+    "title": "Your whole week on *one board*",
+    "winTitle": "Acme Tasks",
+    "credit": "Sample app · mock UI made for this example",
+    "steps": [
+     {
+      "src": "img/board.png",
+      "w": 1440,
+      "h": 900,
+      "label": "One sidebar",
+      "sub": "Board, Tasks, Calendar, Settings",
+      "focus": {
+       "x": 10,
+       "y": 60,
+       "w": 210,
+       "h": 240
+      },
+      "at": 1.3,
+      "kind": "region",
+      "evidence": "Sidebar lists Board, Tasks, Calendar, Settings, Team"
+     },
+     {
+      "src": "img/board.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Three lists",
+      "sub": "To do, In progress, Done",
+      "focus": {
+       "x": 255,
+       "y": 95,
+       "w": 1135,
+       "h": 420
+      },
+      "at": 6.01,
+      "kind": "region",
+      "evidence": "Three columns titled To do, In progress, Done"
+     },
+     {
+      "src": "img/board.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Labels show priority",
+      "sub": "Urgent work stands out at a glance",
+      "focus": {
+       "x": 275,
+       "y": 165,
+       "w": 330,
+       "h": 260
+      },
+      "at": 10.1,
+      "kind": "region",
+      "evidence": "Cards carry coloured labels such as Docs, Content, Urgent"
+     }
+    ],
+    "zoom": 1.35,
+    "layout": "split"
+   }
+  },
+  {
+   "id": "02a_new_task",
+   "type": "ui_walk",
+   "dur": 23.4,
+   "note": "Part 02 · create a task",
+   "props": {
+    "kicker": "PART 02 · CREATE A TASK",
+    "title": "A new task in *four clicks*",
+    "winTitle": "Acme Tasks",
+    "credit": "Sample app · mock UI made for this example",
+    "steps": [
+     {
+      "src": "img/board.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Click New task",
+      "sub": "Top right of the board",
+      "focus": {
+       "x": 1285,
+       "y": 22,
+       "w": 112,
+       "h": 50
+      },
+      "cursor": true,
+      "click": true,
+      "at": 1.3,
+      "target": "New task",
+      "kind": "button",
+      "evidence": "Blue + New task button, top right of the board"
+     },
+     {
+      "src": "img/newtask.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Name it",
+      "sub": "Short and specific titles work best",
+      "focus": {
+       "x": 470,
+       "y": 200,
+       "w": 710,
+       "h": 55
+      },
+      "at": 6.27,
+      "target": "Send launch announcement",
+      "kind": "input",
+      "state": "filled",
+      "evidence": "Title field already holds \"Send launch announcement\""
+     },
+     {
+      "src": "img/newtask.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Assign and set a date",
+      "sub": "Owner and due date side by side",
+      "focus": {
+       "x": 470,
+       "y": 298,
+       "w": 710,
+       "h": 36
+      },
+      "at": 10.9,
+      "kind": "region",
+      "evidence": "Assignee \"Maya R.\" and Due date \"Fri, 12 Dec\" fields side by side"
+     },
+     {
+      "src": "img/newtask.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Create task",
+      "sub": "It lands in the list you picked",
+      "focus": {
+       "x": 1050,
+       "y": 425,
+       "w": 135,
+       "h": 55
+      },
+      "cursor": true,
+      "click": true,
+      "at": 16.3,
+      "target": "Create task",
+      "kind": "button",
+      "evidence": "Primary button at the bottom right of the dialog"
+     }
+    ],
+    "zoom": 1.35,
+    "layout": "focus"
+   }
+  },
+  {
+   "id": "03a_settings",
+   "type": "ui_walk",
+   "dur": 17.2,
+   "note": "Part 03 · notifications",
+   "props": {
+    "kicker": "PART 03 · STAY INFORMED",
+    "title": "Notifications that *fit you*",
+    "winTitle": "Acme Tasks",
+    "credit": "Sample app · mock UI made for this example",
+    "steps": [
+     {
+      "src": "img/settings.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Daily summary",
+      "sub": "A morning digest of what is due",
+      "focus": {
+       "x": 260,
+       "y": 135,
+       "w": 1135,
+       "h": 75
+      },
+      "at": 1.3,
+      "target": "Daily summary email",
+      "kind": "region",
+      "evidence": "Row with a switch shown ON (blue)"
+     },
+     {
+      "src": "img/settings.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Weekly report is off",
+      "sub": "The switch is grey here; click it to turn it on",
+      "focus": {
+       "x": 1315,
+       "y": 328,
+       "w": 84,
+       "h": 48
+      },
+      "cursor": true,
+      "click": true,
+      "at": 6.08,
+      "kind": "toggle",
+      "state": "off",
+      "evidence": "Weekly report switch is grey with the knob on the left, so it is OFF in this screenshot"
+     },
+     {
+      "src": "img/settings.png",
+      "w": 1440,
+      "h": 900,
+      "label": "Share the board",
+      "sub": "Copy a view-only link",
+      "focus": {
+       "x": 1262,
+       "y": 412,
+       "w": 132,
+       "h": 62
+      },
+      "at": 11.36,
+      "target": "Copy link",
+      "kind": "button",
+      "evidence": "Outlined Copy link button on the Share board link row"
+     }
+    ],
+    "zoom": 1.35,
+    "layout": "split"
+   }
+  },
+  {
+   "id": "03b_caption",
+   "type": "caption",
+   "dur": 4,
+   "note": "Part 03 · reminder overlay",
+   "props": {
+    "lead": "Only share links",
+    "accent": "you're happy to make public."
+   }
+  },
+  {
+   "id": "04a_recap",
+   "type": "recap",
+   "dur": 6.2,
+   "note": "Part 04 · recap",
+   "props": {
+    "kicker": "PART 04 · RECAP",
+    "title": "*4 things* to remember",
+    "items": [
+     [
+      "monitor",
+      "One board for the week"
+     ],
+     [
+      "user",
+      "Assign every task"
+     ],
+     [
+      "timer",
+      "Set due dates"
+     ],
+     [
+      "bell",
+      "Tune your notifications"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "04b_end",
+   "type": "end_card",
+   "dur": 20,
+   "note": "Last 20 s",
+   "props": {
+    "headline": "Start with *one board.* Then grow the team.",
+    "sub": "Like, subscribe, and see you in the next video.",
+    "slots": [
+     "NEXT VIDEO",
+     "WATCH NEXT"
+    ],
+    "subscribe": true
+   }
+  }
+ ]
+}

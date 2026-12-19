@@ -1,0 +1,21 @@
+{
+  "name": "clicktour-marketplace",
+  "owner": {
+    "name": "AxonStreamAI"
+  },
+  "plugins": [
+    {
+      "name": "clicktour",
+      "source": "./",
+      "description": "Animated click-by-click tutorials from screenshots.",
+      "category": "video",
+      "tags": [
+        "tutorial",
+        "screenshots",
+        "walkthrough"
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "description": "Marketplace for the clicktour plugin: animated click-by-click tutorials built from app screenshots."
+}

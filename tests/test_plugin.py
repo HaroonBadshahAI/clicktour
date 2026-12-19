@@ -1,0 +1,101 @@
+"""Structure and sample checks for the plugin. Run: python3 -m unittest discover -s tests"""
+import json, os, re, subprocess, sys, unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SKILL = os.path.join(ROOT, 'skills', 'clicktour')
+
+
+def load(p):
+    with open(os.path.join(ROOT, p), encoding='utf-8') as f:
+        return f.read()
+
+
+class Manifest(unittest.TestCase):
+    def test_versions_match(self):
+        p = json.loads(load('.claude-plugin/plugin.json'))
+        m = json.loads(load('.claude-plugin/marketplace.json'))
+        self.assertEqual(p['name'], 'clicktour')
+        self.assertEqual(p['version'], m['plugins'][0]['version'])
+        self.assertRegex(p['version'], r'^\d+\.\d+\.\d+$')
+        self.assertEqual(p['name'], m['plugins'][0]['name'])
+
+    def test_changelog_has_version(self):
+        v = json.loads(load('.claude-plugin/plugin.json'))['version']
+        self.assertIn('## ' + v, load('CHANGELOG.md'))
+
+    def test_required_files(self):
+        for f in ('LICENSE', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', 'PRIVACY.md', 'COMPLIANCE.md', 'SUPPORT.md', '.claude-plugin/icon.png', 'docs/demo-walkthrough.gif'):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, f)), f)
+
+
+class Readme(unittest.TestCase):
+    def test_demo_and_prompts(self):
+        r = load('README.md')
+        self.assertGreater(len(r.split()), 40)
+        self.assertGreaterEqual(r.count('![') , 3)
+        for m in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', r):
+            self.assertTrue(os.path.exists(os.path.join(ROOT, m)), m)
+        self.assertIn('Example prompts', r)
+
+    def test_binary_files_allowed_types(self):
+        ok = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.woff2')
+        for dp, _, files in os.walk(ROOT):
+            if '.git' in dp.split(os.sep) or '__pycache__' in dp: continue
+            for fn in files:
+                p = os.path.join(dp, fn)
+                try:
+                    open(p, encoding='utf-8').read()
+                except UnicodeDecodeError:
+                    self.assertTrue(fn.lower().endswith(ok), p)
+
+
+class Skill(unittest.TestCase):
+    def setUp(self):
+        self.text = open(os.path.join(SKILL, 'SKILL.md'), encoding='utf-8').read()
+
+    def test_frontmatter(self):
+        fm = self.text.split('---')[1]
+        self.assertRegex(fm, r'name: "clicktour"')
+        d = re.search(r'description: "(.*)"', fm).group(1)
+        self.assertLess(len(d), 1024)
+        self.assertIn('This skill should be used when', d)
+
+    def test_body_size(self):
+        self.assertLess(len(self.text.split()), 3000)
+
+    def test_referenced_files_exist(self):
+        for ref in set(re.findall(r'`((?:references|examples|scripts|assets)/[\w./-]+)`', self.text)):
+            if '*' in ref or ref.endswith('/'):
+                ref = ref.rstrip('/')
+            self.assertTrue(os.path.exists(os.path.join(SKILL, ref)), ref)
+
+    def test_no_machine_paths_or_branding(self):
+        for dp, _, files in os.walk(SKILL):
+            for fn in files:
+                if fn.endswith(('.py', '.md', '.json')):
+                    t = open(os.path.join(dp, fn), encoding='utf-8').read()
+                    self.assertNotRegex(t, r'/home/claude|/mnt/user-data|/Users/\w+', os.path.join(dp, fn))
+
+
+class Sample(unittest.TestCase):
+    def run_script(self, *a):
+        return subprocess.run([sys.executable, *a], cwd=SKILL, capture_output=True, text=True)
+
+    def test_validate_sample(self):
+        r = self.run_script('scripts/validate.py', 'examples/acme-tasks/project.json')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('0 error(s)', r.stdout)
+
+    def test_scripts_compile(self):
+        for fn in os.listdir(os.path.join(SKILL, 'scripts')):
+            if fn.endswith('.py'):
+                r = self.run_script('-m', 'py_compile', os.path.join('scripts', fn))
+                self.assertEqual(r.returncode, 0, fn + r.stderr)
+
+    def test_viewer_up_to_date(self):
+        r = self.run_script('scripts/build_viewer.py', '--check')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()
