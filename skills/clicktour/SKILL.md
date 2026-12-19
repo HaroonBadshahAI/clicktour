@@ -1,13 +1,13 @@
 ---
 name: "clicktour"
-version: "1.0.0"
+version: "1.1.0"
 description: "This skill should be used when the user provides app or software screenshots (or a UI image pack) and asks to \"make a tutorial from these screenshots\", \"turn these screens into a how-to video\", \"create a click-by-click walkthrough\", \"animate this UI flow\", or \"build a software tutorial without recording\". Studies each screen, works out the steps from visible evidence, and builds an animated walkthrough (zoom, cursor, numbered highlights, captions, recap, end card) delivered as one offline HTML player with in-browser 1080p MP4 export. Not for editing existing videos or for designing new UI."
 ---
 
 # Clicktour: screenshots to animated tutorial (+ MP4 export)
 MIT licence. Bundled third-party files are listed in `THIRD-PARTY.md` next to this file.
 
-One project JSON (brand + clips) drives `assets/template.html` (DOM engine, 37 deterministic clip types).
+One project JSON (brand + clips) drives `assets/template.html` (DOM engine, 50 deterministic clip types).
 `scripts/render.py` films clips in Chromium (full-screen → .mp4, overlays → .mov alpha). `scripts/build_preview.py`
 makes a single-file review page with an **Export MP4 (HD 1080p)** dialog (WebCodecs H.264 + mp4-muxer, nothing uploaded).
 Read `references/clip-types.md` before writing the project. Besides `ui_walk` it has rich templates (title card, device showcase, feature grid, stats, timeline, terminal, compare slider, tip card, checklist), 10 caption styles, window entrances and animated backdrops (`brand.bgStyle`): mix them so a tutorial is not one repeated layout (suggested rhythm: title_card, ui_walk clips, a showcase or grid for the overview, tip_card for gotchas, recap, end_card). `examples/acme-tasks/` is a complete, licence-clean example: a fictional app ("Acme Tasks"),
@@ -71,6 +71,7 @@ The scenes explain themselves from the screens. The creator records the voice-ov
    Use `"layout":"focus"` for click-by-click scenes (UI large, caption bar below, numbered badge on the target) and the default split layout for overviews.
    **Motion style.** Default is smooth. For short-form / social / punchy tutorials set `"motion":"hyper"` on `ui_walk` (fast whip-zoom with overshoot, motion blur while the camera moves, quick cuts between screens, quicker highlight and cursor)
    and use `hyper_caption` for words that slam in one by one (`style` slam | pop | slide, `pos` bottom | center | top, `*accent*` words get a highlight bar). 2-6 words per caption; one per key action, not per step.
+   **Theme and caption looks.** Offer a look when the user names a mood or platform: `"theme"` in `brand` (`lime-studio`, `neon-vault`, `archival-print`, `grid-contrast`, `signal-emerald`, `crescent-rtl` for Arabic/Urdu) and `hyper_caption` styles `frost`, `pure`, `fade`. Without a request keep the default look. Details in `references/themes-and-captions.md`.
    Duration: do not guess. `python3 scripts/auto_timing.py project.json` sets each scene's length and step times from the text on screen (`--pace slow` leaves room for a slower voice).
 6. **Check the boxes.** `python3 scripts/check_focus.py project.json --out check/` reads the text inside every highlight box and compares it with the step's `target`: FAIL means the box is on the wrong control.
    Fix and rerun until there are no FAILs, then open `check/*.check.png` (numbered boxes on the real screenshots) and confirm each number sits on the control its label names.
@@ -97,5 +98,6 @@ The scenes explain themselves from the screens. The creator records the voice-ov
 - `references/clip-types.md` — every clip type and its props (read before writing `project.json`).
 - `references/screen-analysis.md` — how to read screens, link them into a flow and pick targets (read at step 2).
 - `references/player-and-export.md` — review player features and the MP4 export dialog (read when delivering).
+- `references/themes-and-captions.md` — theme presets, the frost/pure/fade caption styles and the extra UI-flow and effect clips (read when the user asks for a look or mood).
 - `references/troubleshooting.md` — gotchas, timing rules and engine maintenance (read when a render or check misbehaves).
 - `examples/acme-tasks/` — complete sample project; `scripts/check_env.py` — tool availability check.

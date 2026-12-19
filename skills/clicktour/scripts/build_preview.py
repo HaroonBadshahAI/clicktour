@@ -34,6 +34,7 @@ def main():
     ap.add_argument('project', help='Path to project.json')
     ap.add_argument('out', help='Output HTML path')
     ap.add_argument('--fragment', action='store_true', help='Strip <!doctype>/<head> for Artifact publishing')
+    ap.add_argument('--all-fonts', action='store_true', help='Embed the fonts of every theme (used for the bundled generic player)')
     args = ap.parse_args()
 
     base = os.path.dirname(os.path.abspath(args.project))
@@ -49,9 +50,9 @@ def main():
         raise SystemExit('error: template.html needs </head> and </body>: the fonts and the exporter are inserted there')
     tpl = tpl.replace('</body>', addon + '\n</body>', 1)
     tpl = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '', tpl)
-    tpl = tpl.replace('</head>', '<style>' + font_css() + '</style>\n</head>', 1)
-
     project = embed_images(load_project(args.project), base)
+    theme = '*' if args.all_fonts else (project.get('brand') or {}).get('theme')
+    tpl = tpl.replace('</head>', '<style>' + font_css(theme) + '</style>\n</head>', 1)
 
     rendered = embed_project(tpl, project)
 

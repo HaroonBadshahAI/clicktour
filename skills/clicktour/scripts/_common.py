@@ -11,7 +11,7 @@ ASSETS = os.path.join(HERE, '..', 'assets')
 
 
 BG_STYLES = ('plain', 'aurora', 'grid', 'dots', 'spotlight', 'waves')
-CAP_STYLES = ('slam', 'pop', 'slide', 'blur', 'typewriter', 'karaoke', 'wave', 'box', 'outline', 'gradient')
+CAP_STYLES = ('slam', 'pop', 'slide', 'blur', 'typewriter', 'karaoke', 'wave', 'box', 'outline', 'gradient', 'frost', 'pure', 'fade')
 CAP_BARS = ('bar', 'dark', 'pill', 'clean')
 ENTERS = ('slide', 'rise', 'zoom', 'flip', 'drop')
 COLOUR_WORDS = ('accent', 'ok', 'warn', 'bad', 'info', 'muted')
@@ -113,13 +113,39 @@ def embed_images(project, base):
     return project
 
 
-def font_css():
-    faces = [('Inter', 'inter', w) for w in (400, 500, 600, 700, 800, 900)]
-    faces += [('JetBrains Mono', 'jetbrains-mono', w) for w in (500, 700)]
-    chunks = []
-    for family, stem, weight in faces:
-        with open(os.path.join(ASSETS, 'fonts', f'{stem}-latin-{weight}-normal.woff2'), 'rb') as f:
-            data = base64.b64encode(f.read()).decode('ascii')
-        chunks.append(f"@font-face{{font-family:'{family}';font-weight:{weight};font-style:normal;"
-                      f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
-    return '\n'.join(chunks) + '\n'
+ARABIC_RANGE = 'U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC'
+THEME_IDS = ('lime-studio', 'neon-vault', 'archival-print', 'grid-contrast', 'signal-emerald', 'crescent-rtl')
+# (css family, file stem, subset, weight, style)
+THEME_FACES = {
+    'lime-studio': [('Playfair Display', 'playfair-display', 'latin', 700, 'italic'), ('Playfair Display', 'playfair-display', 'latin', 800, 'normal')],
+    'neon-vault': [('Space Grotesk', 'space-grotesk', 'latin', w, 'normal') for w in (500, 700)],
+    'archival-print': [('Fraunces', 'fraunces', 'latin', 700, 'normal'), ('Fraunces', 'fraunces', 'latin', 700, 'italic')]
+                      + [('DM Sans', 'dm-sans', 'latin', w, 'normal') for w in (500, 700)],
+    'grid-contrast': [('Plus Jakarta Sans', 'plus-jakarta-sans', 'latin', w, 'normal') for w in (600, 800)],
+    'signal-emerald': [('Playfair Display', 'playfair-display', 'latin', 700, 'italic'), ('Playfair Display', 'playfair-display', 'latin', 800, 'normal')],
+    'crescent-rtl': [('Noto Naskh Arabic', 'noto-naskh-arabic', sub, w, 'normal') for w in (500, 700) for sub in ('arabic', 'latin')]
+                    + [('Noto Sans Arabic', 'noto-sans-arabic', 'arabic', w, 'normal') for w in (700, 800)],
+}
+
+
+def _face(family, stem, subset, weight, style):
+    with open(os.path.join(ASSETS, 'fonts', f'{stem}-{subset}-{weight}-{style}.woff2'), 'rb') as f:
+        data = base64.b64encode(f.read()).decode('ascii')
+    rng = f'unicode-range:{ARABIC_RANGE};' if subset == 'arabic' else ''
+    return (f"@font-face{{font-family:'{family}';font-weight:{weight};font-style:{style};{rng}"
+            f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
+
+
+def font_css(theme=None):
+    """Inter and JetBrains Mono always; a theme's own fonts only when the project uses it ('*' = every theme)."""
+    faces = [('Inter', 'inter', 'latin', w, 'normal') for w in (400, 500, 600, 700, 800, 900)]
+    faces += [('JetBrains Mono', 'jetbrains-mono', 'latin', w, 'normal') for w in (500, 700)]
+    names = THEME_IDS if theme == '*' else ([theme] if theme in THEME_FACES else [])
+    seen = set(faces)
+    for name in names:
+        for face in THEME_FACES[name]:
+            if face not in seen:
+                seen.add(face)
+                faces.append(face)
+    return '\n'.join(_face(*f) for f in faces) + '\n'
+

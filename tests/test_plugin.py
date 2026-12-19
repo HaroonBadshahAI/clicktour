@@ -97,5 +97,43 @@ class Sample(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
+
+class Themes(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, os.path.join(SKILL, 'scripts'))
+        import _common
+        self.c = _common
+        with open(os.path.join(SKILL, 'assets', 'template.html'), encoding='utf-8') as f:
+            self.tpl = f.read()
+
+    def test_theme_ids_match_template(self):
+        block = self.tpl[self.tpl.index('const THEMES={'):self.tpl.index('function themePass')]
+        ids = set(re.findall(r"^ '([a-z-]+)':\{label:", block, re.M))
+        self.assertEqual(ids, set(self.c.THEME_IDS))
+
+    def test_theme_fonts_exist_and_embed(self):
+        for theme, faces in self.c.THEME_FACES.items():
+            for _fam, stem, subset, weight, style in faces:
+                path = os.path.join(SKILL, 'assets', 'fonts', f'{stem}-{subset}-{weight}-{style}.woff2')
+                self.assertTrue(os.path.exists(path), path)
+            self.assertIn('@font-face', self.c.font_css(theme))
+        self.assertNotIn('Fraunces', self.c.font_css('neon-vault'))
+        self.assertIn('Noto Naskh Arabic', self.c.font_css('*'))
+
+    def test_caption_styles_match_template(self):
+        for style in self.c.CAP_STYLES:
+            self.assertIn(style, self.tpl)
+        for style in ('frost', 'pure', 'fade'):
+            self.assertIn(style, self.c.CAP_STYLES)
+
+    def test_clip_types_documented(self):
+        types = self.c.template_info()['types']
+        docs = load('skills/clicktour/references/clip-types.md')
+        for t in ('form_autofill', 'press_action', 'load_meter', 'modal_sheet', 'otp_unlock', 'search_filter', 'save_confirm',
+                  'glass_pulse_chart', 'neon_marquee', 'marker_slash', 'node_bridge', 'proof_drop', 'kinetic_hit'):
+            self.assertIn(t, types)
+            self.assertIn('`' + t + '`', docs)
+        self.assertEqual(len(types), 50)
+
 if __name__ == '__main__':
     unittest.main()

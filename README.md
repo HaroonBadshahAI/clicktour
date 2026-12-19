@@ -16,6 +16,17 @@ Selected scenes from the same sample tutorial: board tour, click highlight, form
 
 ![Contact sheet of five scenes from the sample tutorial](docs/demo-scenes.jpg)
 
+## Looks: themes, caption styles and extra clips (new in 1.1)
+Pick a mood with one setting (`"theme"` in the project's `brand`). Six presets, light and dark, including a right-to-left theme for Arabic and Urdu. Rendered by this plugin with its default sample text:
+
+![Six theme presets: lime-studio, neon-vault, archival-print, grid-contrast, signal-emerald and crescent-rtl](docs/themes.jpg)
+
+Three new caption styles (`frost`, `pure`, `fade`) and thirteen new clips for UI flows and effects (50 clip types in total):
+
+![Thirteen new clips: form fill, press, load meter, dialog, passcode, search filter, save, chart, marquee, marker slash, node bridge, proof drop and kinetic word](docs/new-clips.jpg)
+
+Details: `skills/clicktour/references/themes-and-captions.md`.
+
 ## Install
 
 ```
@@ -36,6 +47,8 @@ Try it from a local folder first: `claude --plugin-dir ./clicktour-plugin`
 2. "Turn these settings screens into a short how-to, fast and punchy, for Shorts." (uses the `hyper` motion style)
 3. `/make-tutorial ./screens "Show a new user how to invite a teammate"`
 4. "Make a tutorial from these 2 screenshots and show the final report." (The plugin will not invent the report. It leaves a marked placeholder and tells you which screenshot is still missing.)
+
+5. "Make this tutorial in the neon-vault theme with frosted captions." (applies a theme preset and the `frost` caption style)
 
 ## How it works
 1. Reads every screenshot and maps its controls (OCR plus visual checks).

@@ -14,11 +14,10 @@ import os
 import re
 import sys
 
-from _common import BG_STYLES, CAP_BARS, CAP_STYLES, COLOUR_WORDS, ENTERS, load_project, plain, template_info
+from _common import BG_STYLES, CAP_BARS, CAP_STYLES, COLOUR_WORDS, ENTERS, THEME_IDS, load_project, plain, template_info
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 errors, warns, notes = [], [], []
-CAP_STYLES = ('slam', 'pop', 'slide', 'blur', 'typewriter', 'karaoke', 'wave', 'box', 'outline', 'gradient')
 RICH = (
     'device_showcase', 'feature_grid', 'stat_counter', 'timeline', 'terminal',
     'compare_slider', 'tip_card', 'checklist', 'title_card', 'section_card',
@@ -399,10 +398,12 @@ def main():
             E('brand', f'"{k}" must be a #RRGGBB colour')
     if b.get('bgStyle') and b['bgStyle'] not in BG_STYLES:
         E('brand', 'bgStyle must be one of ' + ', '.join(BG_STYLES))
+    if b.get('theme') and b['theme'] not in THEME_IDS:
+        E('brand', 'theme must be one of ' + ', '.join(THEME_IDS))
 
     if re.fullmatch(r'#[0-9A-Fa-f]{6}', str(b.get('bg', ''))):
         r, g, bl = (int(b['bg'][i:i + 2], 16) for i in (1, 3, 5))
-        if 0.299 * r + 0.587 * g + 0.114 * bl < 140:
+        if 0.299 * r + 0.587 * g + 0.114 * bl < 140 and not b.get('theme'):
             W('brand', f'bg {b["bg"]} is dark, but the templates are light-theme: text will be hard to read')
 
     seen = set()

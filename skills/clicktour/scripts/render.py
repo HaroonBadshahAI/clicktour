@@ -53,7 +53,8 @@ def open_page(p, template, project):
 def setup(pg, template, cid):
     pg.goto(pathlib.Path(template).resolve().as_uri())
     pg.wait_for_timeout(150)
-    pg.add_style_tag(content=font_css())  # Google Fonts is blocked during capture
+    theme = pg.evaluate("(()=>{try{return PRJ.brand.theme||null}catch(e){return null}})()")
+    pg.add_style_tag(content=font_css(theme))  # Google Fonts is blocked during capture
     pg.evaluate('document.fonts.ready.then(()=>1)')
     info = pg.evaluate('id=>__setup(id)', cid)
     pg.wait_for_function('[...document.images].every(i=>i.complete)')

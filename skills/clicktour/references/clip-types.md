@@ -117,7 +117,7 @@ All take `kicker`/`title` (with `*accent*`) and fade out on their own. Durations
 | `checklist` | rows that tick off one by one | `items` [{text,sub}] |
 
 ## Caption styles
-- `hyper_caption` `style`: `slam` (default), `slide`, `pop`, `blur`, `typewriter`, `karaoke` (all words visible, highlight sweeps), `wave`, `box` (words on chips), `outline`, `gradient`.
+- `hyper_caption` `style`: `slam` (default), `slide`, `pop`, `blur`, `typewriter`, `karaoke` (all words visible, highlight sweeps), `wave`, `box` (words on chips), `outline`, `gradient`, and (v1.1) `frost`, `pure`, `fade`.
 - `ui_walk` (focus layout) `capStyle`: `bar` (default), `dark`, `pill`, `clean`.
 
 ## Animation
@@ -132,6 +132,23 @@ These draw their own sample UI (never the customer's screenshot), so use them to
 - `click_demo`: `variant` = `button` (press + ripple + result), `dropdown` (`options`, `pick`) or `checkbox` (`items`, `tickIndex`).
 - `logo_reveal`: mark draws in, name animates, UI icons orbit. `name,tagline,icons[]` (icon names from the built-in set).
 - `ui_elements`: browser window with typed address, tabs, loading bar, bullets and capsules. `url,tabs,activeTab,heading,bullets,chips`.
+
+## UI flows and effects (v1.1)
+Own generic visuals. Props have defaults, so `{}` works. All take `kicker` and `title` unless noted.
+- `form_autofill`: fields type in one by one with a focus ring, then a button press. `fields[{label,value,secret}]` (max 4), `button`, `result`.
+- `press_action`: button press, ripple, spinner, green check. `button`, `result`.
+- `load_meter`: progress bar 0 to 100% with step labels. `steps[]` (max 5), `done`.
+- `modal_sheet`: dialog opens over a dimmed screen, cursor picks the primary action. `dialogTitle`, `body`, `primary`, `secondary`.
+- `otp_unlock`: 2 to 6 passcode boxes fill and turn green. `code` (digits), `done`.
+- `search_filter`: query types while rows filter live, matches highlighted. `query`, `items[]` (max 7).
+- `save_confirm`: unsaved dot becomes a Saved check after a click on Save. `doc`, `button`, `saved`, `unsaved`.
+- `glass_pulse_chart`: frosted card, curve draws itself, number rolls up. `label`, `prefix`, `value`, `suffix`, `delta`, `points[]` (2 to 12 numbers).
+- `neon_marquee`: room dims, a glowing monospace sign types the line. `text` (`*accent*` word), `kicker`.
+- `marker_slash`: giant serif word struck through by a red marker line. `word`, `caption`, `kicker`.
+- `node_bridge`: two badges linked by an animated dashed line. `left{label,icon}`, `right{label,icon}`, `label`.
+- `proof_drop`: a real screenshot in a frame drops in with a bounce. `src`, `w`, `h`, `caption`.
+- `kinetic_hit`: one heavy word per beat. `words[]` (max 6, `*accent*`), `beat` (seconds).
+Looks: see `themes-and-captions.md`.
 
 ## Real screenshots are never covered
 `device_showcase` puts numbered callouts in the margin beside the device with a leader line that stops at the device edge (`chips[{label,y}]`, y = 0-1 of image height). `compare_slider` keeps BEFORE/AFTER labels above and the knob below the window. `ui_walk` draws only the highlight outline and the click cursor on the screenshot.
