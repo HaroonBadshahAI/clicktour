@@ -19,7 +19,7 @@ EXAMPLE = os.path.join(HERE, '..', 'examples', 'acme-tasks', 'project.json')
 
 def comparable(text):
     """Image bytes differ between Pillow builds, so the comparison ignores the pixel data."""
-    return re.sub(r'data:image/(?:webp|jpeg);base64,[A-Za-z0-9+/=]+', 'data:image', text)
+    return re.sub(r'data:image/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+', 'data:image', text)
 
 
 def build(out):

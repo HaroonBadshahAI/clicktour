@@ -19,11 +19,6 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-try:
-    import cv2
-except ImportError:  # the crop/use commands work without OpenCV; only auto-find needs it
-    cv2 = None
-
 from _common import save_project
 from palette import contrast_white, hexc, tune
 
@@ -33,10 +28,39 @@ def region(im):
     return (0, 0, min(w, max(int(w * 0.32), 260)), min(h, max(int(h * 0.16), 110)))
 
 
+def dilate(m, k):
+    """Grow every True pixel by k//2 in each direction (numpy only, so the script needs no OpenCV)."""
+    r = k // 2
+    h, w = m.shape
+    p = np.pad(m, r)
+    out = np.zeros_like(m)
+    for dy in range(2 * r + 1):
+        for dx in range(2 * r + 1):
+            out |= p[dy:dy + h, dx:dx + w]
+    return out
+
+
+def components(m):
+    """Connected blobs of a small boolean mask, as (ys, xs) index arrays."""
+    h, w = m.shape
+    seen = np.zeros_like(m)
+    for y in range(h):
+        for x in range(w):
+            if m[y, x] and not seen[y, x]:
+                stack, ys, xs = [(y, x)], [], []
+                seen[y, x] = True
+                while stack:
+                    cy, cx = stack.pop()
+                    ys.append(cy); xs.append(cx)
+                    for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                        if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            stack.append((ny, nx))
+                yield np.array(ys), np.array(xs)
+
+
 def find(im):
     """Candidate logo boxes (x, y, w, h) near the top-left of one screenshot, best first."""
-    if cv2 is None:
-        sys.exit('auto-find needs OpenCV (pip install opencv-python-headless). Otherwise pick the box by eye: python3 sheet.py grid ...')
     x0, y0, x1, y1 = region(im)
     a = np.asarray(im.convert('RGB'))[y0:y1, x0:x1].astype(np.int16)
     # background = the most common colour of the strip
@@ -44,25 +68,25 @@ def find(im):
     vals, cnt = np.unique(flat, axis=0, return_counts=True)
     bg = vals[cnt.argmax()] * 6 + 3
     diff = np.abs(a - bg).sum(axis=2)
-    mask = (diff > 40).astype(np.uint8) * 255
+    mask = (diff > 40).astype(np.uint8)
     k = max(3, int(min(a.shape[:2]) * 0.05) | 1)
-    glued = cv2.dilate(mask, np.ones((k, k), np.uint8))
-    n, lab, stats, _ = cv2.connectedComponentsWithStats(glued)
+    glued = dilate(mask > 0, k)
     out = []
-    for i in range(1, n):
-        x, y, w, h, _ = stats[i]
+    for ys0, xs0 in components(glued):
         # undo the dilation padding with the real ink inside
-        ink = mask[y:y + h, x:x + w] > 0
-        ys, xs = np.nonzero(ink)
+        sel = mask[ys0, xs0] > 0
+        ys, xs = ys0[sel], xs0[sel]
         if len(xs) < 30:
             continue
-        bx, by, bw, bh = x + xs.min(), y + ys.min(), xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+        bx, by, bw, bh = int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)
+        ink = np.zeros((bh, bw), bool)
+        ink[ys - by, xs - bx] = True
         if not (14 <= bw <= 220 and 14 <= bh <= 220):
             continue
         ar = bw / bh
         if not 0.55 <= ar <= 1.8:  # words and menus are wide; a logo mark is roughly square
             continue
-        fill = ink[ys.min():ys.max() + 1, xs.min():xs.max() + 1].mean()
+        fill = ink.mean()
         patch = a[by:by + bh, bx:bx + bw]
         sat = np.mean([colorsys.rgb_to_hls(*(p / 255))[2] for p in patch.reshape(-1, 3)[::7]]) if patch.size else 0
         # prefer: coloured, solid, near the top-left corner, squarish
