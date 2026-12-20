@@ -3,6 +3,8 @@
 - New `scripts/voiceover.py`: adds an English voice-over (Kokoro, male or female, offline after a one-time download) to the finished video. Lines come from `narration` fields, a `lines.json` or the suggested notes; `--check` and `--fit` make the lines fit their scenes.
 - New `scripts/localize.py` (`extract`, `apply`, `check`): converts a tutorial to Arabic or another right-to-left language. It lists every on-screen line for translation, writes them back, switches to the `crescent-rtl` theme and keeps the logo and colours taken from the screenshots.
 - SKILL workflow steps 9 and 10 cover both. There is no Arabic voice-over by design.
+- `build_viewer.py --out FILE` (leaves the bundled `assets/viewer.html` alone) and `--help`; `test_clips.py --help` prints its usage; the test suite closes every file it opens.
+- Docs: the showcase now says 13 caption styles (the validator accepts 13; frost, pure and fade are the three added in 1.1).
 ## 1.2.0
 - The animated graphics now use the app's real logo from the screenshots instead of a letter: new `scripts/logo.py` (`find`, `crop`, `use`) saves a transparent `img/logo.png` and sets `brand.logo`. Title card, end card, logo reveal, toast, sync and reveal clips show it.
 - The logo's own colour is the first choice for `brand.accent`; `palette.py` keeps it and takes the gradient partner and background from the UI.

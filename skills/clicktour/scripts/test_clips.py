@@ -1,3 +1,7 @@
+"""Headless self-test of every clip in a review page: python3 test_clips.py preview.html [--defaults]
+Steps each clip through its timeline and checks: no script errors, no NaN styles, visible content, nothing outside the frame.
+--defaults replaces the project with one clip of every template type (default props) to test the template engine itself.
+Needs Playwright + Pillow. Prints PASS/FAIL per clip; exit code 1 if any FAIL."""
 import asyncio
 import io
 import os
@@ -6,13 +10,10 @@ import sys
 from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 
-"""Headless self-test of every clip in a review page: python3 test_clips.py preview.html [--defaults]
-Steps each clip through its timeline and checks: no script errors, no NaN styles, visible content, nothing outside the frame.
---defaults replaces the project with one clip of every template type (default props) to test the template engine itself.
-Needs Playwright + Pillow. Prints PASS/FAIL per clip; exit code 1 if any FAIL."""
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
+if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'):
+    print(__doc__)
+    sys.exit(0 if len(sys.argv) > 1 else 2)
 
 SRC = pathlib.Path(sys.argv[1]).resolve().as_uri()
 DEFAULTS = '--defaults' in sys.argv

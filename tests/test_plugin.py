@@ -5,6 +5,16 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SKILL = os.path.join(ROOT, 'skills', 'clicktour')
 
 
+def rd(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def jl(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def load(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f:
         return f.read()
@@ -44,14 +54,14 @@ class Readme(unittest.TestCase):
             for fn in files:
                 p = os.path.join(dp, fn)
                 try:
-                    open(p, encoding='utf-8').read()
+                    rd(p)
                 except UnicodeDecodeError:
                     self.assertTrue(fn.lower().endswith(ok), p)
 
 
 class Skill(unittest.TestCase):
     def setUp(self):
-        self.text = open(os.path.join(SKILL, 'SKILL.md'), encoding='utf-8').read()
+        self.text = rd(os.path.join(SKILL, 'SKILL.md'))
 
     def test_frontmatter(self):
         fm = self.text.split('---')[1]
@@ -73,7 +83,7 @@ class Skill(unittest.TestCase):
         for dp, _, files in os.walk(SKILL):
             for fn in files:
                 if fn.endswith(('.py', '.md', '.json')):
-                    t = open(os.path.join(dp, fn), encoding='utf-8').read()
+                    t = rd(os.path.join(dp, fn))
                     self.assertNotRegex(t, r'/home/claude|/mnt/user-data|/Users/\w+', os.path.join(dp, fn))
 
 
@@ -156,21 +166,21 @@ class Logo(unittest.TestCase):
             proj = os.path.join(work, 'project.json')
             subprocess.run([sys.executable, os.path.join(scripts, 'logo.py'), 'crop', shot, '--box', '16,22,30,30',
                             '--out', os.path.join(work, 'img', 'logo2.png'), '--write', proj], capture_output=True, text=True, check=True)
-            brand = _j.load(open(proj))['brand']
+            brand = jl(proj)['brand']
             self.assertEqual(brand['logo'], 'img/logo2.png')
             self.assertEqual(brand['accentFrom'], 'logo')
             r = subprocess.run([sys.executable, os.path.join(scripts, 'validate.py'), proj], capture_output=True, text=True)
             self.assertNotIn('error', r.stdout.split('clips checked:')[-1].replace('0 error(s)', ''))
 
     def test_template_uses_logo_everywhere(self):
-        t = open(os.path.join(ROOT, 'skills', 'clicktour', 'assets', 'template.html'), encoding='utf-8').read()
+        t = rd(os.path.join(ROOT, 'skills', 'clicktour', 'assets', 'template.html'))
         self.assertNotIn('${esc(B.letter)}', t)
         self.assertGreaterEqual(t.count('brandMark(B)'), 6)
 
     def test_icon(self):
         from PIL import Image
-        im = Image.open(os.path.join(ROOT, '.claude-plugin', 'icon.png'))
-        self.assertEqual(im.size, (512, 512))
+        with Image.open(os.path.join(ROOT, '.claude-plugin', 'icon.png')) as im:
+            self.assertEqual(im.size, (512, 512))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'docs', 'index.html')))
 
 
@@ -189,12 +199,13 @@ class VoiceAndLocalize(unittest.TestCase):
         s, a, o = os.path.join(d, 's.json'), os.path.join(d, 'a.json'), os.path.join(d, 'out.json')
         r = self.run_script('localize.py', 'extract', 'examples/acme-tasks/project.json', s)
         self.assertEqual(r.returncode, 0, r.stderr)
-        strings = json.load(open(s, encoding='utf-8'))
+        strings = jl(s)
         self.assertGreater(len(strings), 20)
-        json.dump({k: '\u0639 ' + v for k, v in strings.items()}, open(a, 'w', encoding='utf-8'), ensure_ascii=False)
+        with open(a, 'w', encoding='utf-8') as f:
+            json.dump({k: '\u0639 ' + v for k, v in strings.items()}, f, ensure_ascii=False)
         r = self.run_script('localize.py', 'apply', 'examples/acme-tasks/project.json', a, o)
         self.assertEqual(r.returncode, 0, r.stderr)
-        out = json.load(open(o, encoding='utf-8'))
+        out = jl(o)
         self.assertEqual(out['brand']['theme'], 'crescent-rtl')
         self.assertTrue(out['brand']['keepBrandColors'])
         self.assertEqual(self.run_script('localize.py', 'check', o).returncode, 0)
