@@ -51,8 +51,9 @@ in turn with an orange connector and travelling dot into the next; 2-3 agents + 
 
 
 ## Brand
-`{"project","name","letter","accent":"#F96B00","accent2":"#FFAA00","bg":"#F7F7F6"}`. Optional: `bgStyle`, `templateLabels`.
-The templates are **light theme**: keep `bg` light (`validate.py` warns when it is dark). `letter` is the app-icon glyph (1-2 characters);
+`{"project","name","logo":"img/logo.png","accent":"#F96B00","accent2":"#FFAA00","bg":"#F7F7F6"}`. Optional: `letter` (fallback glyph when there is no logo), `logoBg` (tile colour behind the logo, default white), `bgStyle`, `templateLabels`.
+`logo` is a transparent PNG cropped from the screenshots with `scripts/logo.py`; every app-icon spot (title card, end card, logo reveal, toast, sync, reveal) shows it instead of the letter.
+The templates are **light theme**: keep `bg` light (`validate.py` warns when it is dark). `letter` is only the fallback app-icon glyph (1-2 characters) when there is no `logo`;
 `accent2` is the second colour of gradients. Derived tokens: `--a --a2 --aT (13% tint) --aT2 --aB --aG --a2G --aL --sbg`.
 
 ## Adding a type

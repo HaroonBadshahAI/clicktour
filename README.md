@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.svg" width="112" alt="clicktour icon"></p>
+
 # Clicktour
 
 Turn app screenshots into an animated, click-by-click tutorial. No script and no screen recording needed. Claude studies each screen, works out the steps from what is visible, and builds scenes with zoom, a cursor, numbered highlights and captions.
@@ -15,6 +17,13 @@ Everything below was rendered by this plugin from three screenshots of a fiction
 Selected scenes from the same sample tutorial: board tour, click highlight, form fields, settings toggle and recap.
 
 ![Contact sheet of five scenes from the sample tutorial](docs/demo-scenes.jpg)
+
+## Your app's own logo and colours (new in 1.2)
+The skill finds the logo in the screenshots, crops it with a transparent background and uses it on every title, end card and logo reveal. Its colour becomes the accent; other colours come from the UI. A logo file you provide takes priority. It never invents or redraws a mark.
+
+![Screenshot, cropped logo with colour swatches, and the resulting title card](docs/brand-from-screenshot.jpg)
+
+More pictures and the install commands are on the [showcase page](SHOWCASE.md).
 
 ## Looks: themes, caption styles and extra clips (new in 1.1)
 Pick a mood with one setting (`"theme"` in the project's `brand`). Six presets, light and dark, including a right-to-left theme for Arabic and Urdu. Rendered by this plugin with its default sample text:

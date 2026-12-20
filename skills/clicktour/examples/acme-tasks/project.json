@@ -3,9 +3,11 @@
   "project": "Getting started with Acme Tasks (sample)",
   "name": "Acme",
   "letter": "A",
-  "accent": "#3066ED",
-  "accent2": "#128CCF",
-  "bg": "#F6F7F6"
+  "accent": "#3D70F0",
+  "accent2": "#108CD0",
+  "bg": "#F6F7F6",
+  "logo": "img/logo.png",
+  "accentFrom": "logo"
  },
  "clips": [
   {

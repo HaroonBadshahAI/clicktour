@@ -401,6 +401,16 @@ def main():
     if b.get('theme') and b['theme'] not in THEME_IDS:
         E('brand', 'theme must be one of ' + ', '.join(THEME_IDS))
 
+    logo = b.get('logo')
+    if logo:
+        if not isinstance(logo, str) or not logo.lower().endswith(('.png', '.webp', '.jpg', '.jpeg', '.svg')):
+            E('brand', 'logo must be an image path (png, webp, jpg or svg) relative to the project file')
+        elif not logo.startswith(('data:',)) and not os.path.exists(os.path.join(CHK['base'], logo)):
+            E('brand', f'logo file "{logo}" not found next to the project (create it with: python3 scripts/logo.py crop <screenshot> --box x,y,w,h --out {logo})')
+    else:
+        W('brand', 'no brand.logo: the graphics show the letter "' + str(b.get('letter') or '?') + '" instead of the app\'s real logo. '
+                   'Run scripts/logo.py find on the screenshots, or give the logo file with logo.py use')
+
     if re.fullmatch(r'#[0-9A-Fa-f]{6}', str(b.get('bg', ''))):
         r, g, bl = (int(b['bg'][i:i + 2], 16) for i in (1, 3, 5))
         if 0.299 * r + 0.587 * g + 0.114 * bl < 140 and not b.get('theme'):

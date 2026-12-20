@@ -102,6 +102,25 @@ def main():
         bg = hexc(*[c * 255 for c in colorsys.hls_to_rgb(h, 0.965, s * 0.6)])
     else:
         bg = '#F7F7F6'
+    if a.write:
+        try:
+            with open(a.write, 'r', encoding='utf-8-sig') as f:
+                prior = (json.load(f).get('brand') or {})
+        except (OSError, ValueError):
+            prior = {}
+        la = prior.get('accent') if prior.get('accentFrom') == 'logo' else None
+        if la and len(la) == 7:
+            # the logo's colour is the first choice: keep it as the accent, take the gradient partner from the UI
+            acc = tuple(int(la[i:i + 2], 16) for i in (1, 3, 5))
+            hl = colorsys.rgb_to_hls(*[c / 255 for c in acc])[0]
+            far = lambda v: min(abs(v[3] / v[0] - hl), 1 - abs(v[3] / v[0] - hl)) > 0.06
+            other = next((v for v in ranked if v[0] >= total * 0.001 and far(v)), None)
+            if other:
+                acc2 = tune(other[3] / other[0], other[1] / other[0], other[2] / other[0])
+            else:
+                _, la_, sa_ = colorsys.rgb_to_hls(*[c / 255 for c in acc])
+                acc2 = tune((hl + (-0.06 if 0.55 <= hl <= 0.85 else 0.06)) % 1, sa_, min(0.56, la_ + 0.06))
+            note.append('accent kept from the logo (first choice); gradient partner and background come from the UI')
     brand = {'accent': hexc(*acc), 'accent2': hexc(*acc2), 'bg': bg}
     print(json.dumps(brand))
     print(f'white text on accent: contrast {contrast_white(acc):.1f}:1')

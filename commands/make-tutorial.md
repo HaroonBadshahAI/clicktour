@@ -5,4 +5,4 @@ argument-hint: [folder-or-zip-of-screenshots] [optional goal]
 
 Use the `clicktour` skill to turn the screenshots at "$ARGUMENTS" (or those attached to this conversation) into an animated tutorial.
 
-Follow the skill workflow in full: inventory the images, map each screen, order the flow with evidence, run the focus-box checks and the validator, then deliver the single-file HTML player. Report which flow links were evidence-based, which were guesses and which screenshots are still missing.
+Follow the skill workflow in full: inventory the images, map each screen, take the app's real logo and colours from the screenshots (`logo.py`, then `palette.py`), order the flow with evidence, run the focus-box checks and the validator, then deliver the single-file HTML player. Report which flow links were evidence-based, which were guesses and which screenshots are still missing.

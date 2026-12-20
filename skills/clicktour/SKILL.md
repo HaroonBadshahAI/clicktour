@@ -1,6 +1,6 @@
 ---
 name: "clicktour"
-version: "1.1.0"
+version: "1.2.0"
 description: "This skill should be used when the user provides app or software screenshots (or a UI image pack) and asks to \"make a tutorial from these screenshots\", \"turn these screens into a how-to video\", \"create a click-by-click walkthrough\", \"animate this UI flow\", or \"build a software tutorial without recording\". Studies each screen, works out the steps from visible evidence, and builds an animated walkthrough (zoom, cursor, numbered highlights, captions, recap, end card) delivered as one offline HTML player with in-browser 1080p MP4 export. Not for editing existing videos or for designing new UI."
 ---
 
@@ -39,7 +39,7 @@ Required: Python 3 with Pillow (palette, validate, timing, review page). For rea
 - Every label is backed by what is visible. A step states the state the shot shows ("Weekly report is off"), never an outcome it does not
   show ("Turned it off"). Put the proof in the step's `evidence` field. A flow link between two shots needs evidence too (see `references/screen-analysis.md`);
   if it is not there, say the link is a guess or ask.
-- Keep real UI colours (screenshots, third-party logos). Brand colours apply to graphics only.
+- Keep real UI colours (screenshots, third-party logos). Brand colours apply to graphics only. The logo is the one the screenshots show: never a logo of another company, never a redrawn or invented mark.
 
 ## Workflow (input = screenshots only; no script)
 The scenes explain themselves from the screens. The creator records the voice-over afterwards, scene by scene, so nothing has to be matched to a script.
@@ -56,10 +56,17 @@ The scenes explain themselves from the screens. The creator records the voice-ov
    c. *Targets.* Per step pick the trigger control of that link (or the result / primary action on the last shot); forms go field by field in reading order, then submit;
       toggles name the state the shot shows; with many buttons highlight the one that moves the task forward. One action per step.
    Group the pairs into scenes in the natural order of the task (open → set up → do → result) and name each scene from what is visible.
-3. **Brand colours from the screenshots.** Unless the user gave brand colours, run `python3 scripts/palette.py img/*.png --write project.json` (add `--swatch palette.png` to look at it).
-   It takes the app's own accent (most common vivid colour, e.g. its primary button), a gradient partner (another vivid colour from the UI, else a neighbour steered away from purple/pink)
-   and a light background tinted from the UI's neutral, and darkens the accent until white text on it reads (>= 3.5:1). Greyscale screenshots fall back to the default orange.
-   Light theme (graphite #1E1E22 text, grey #D8D8D8 borders). Premium minimal 2D: no neon glow, heavy shadows or 3D. Screenshot pixels are never recoloured.
+3. **Brand logo and colours from the screenshots (always, before writing clips).** The graphics must carry the app's own mark and colours, never an invented letter or a default orange.
+   a. *Logo.* Unless the user supplied a logo file (then `python3 scripts/logo.py use their-logo.png --out img/logo.png --write project.json`), run
+      `python3 scripts/logo.py find img/*.png --out maps/logo_candidates.png`, VIEW the sheet, and take the real logo (usually top-left of the sidebar or header).
+      Then `python3 scripts/logo.py crop img/<shot>.png --box x,y,w,h --out img/logo.png --write project.json`. It removes a flat background, enlarges small marks,
+      sets `brand.logo`, and sets `brand.accent` from the logo's own colour. Set `brand.name` to the app's name. If no logo is visible on any screen, say so in the
+      hand-over and ask for the logo file; only then fall back to `letter`. Use the logo only for the product the screenshots show (see the honesty rules).
+   b. *Colours.* Then `python3 scripts/palette.py img/*.png --write project.json` (add `--swatch palette.png` to look at it). The logo colour stays the accent (first choice);
+      the gradient partner is another vivid colour from the UI (else a neighbouring hue steered away from purple/pink) and the background is tinted from the UI's neutral.
+      Without a logo colour it takes the app's most common vivid colour (e.g. its primary button) as the accent. White text on the accent is kept readable (>= 3.5:1).
+      Greyscale screenshots with no logo colour fall back to the default orange.
+   Light theme by default (graphite #1E1E22 text, grey #D8D8D8 borders); a `brand.theme` preset replaces the look but `keepBrandColors` keeps these colours. Premium minimal 2D: no neon glow, heavy shadows or 3D. Screenshot pixels are never recoloured.
 4. **Focus coordinates.** Take each step's `focus` from the element's box in `screens.json` (exact pixels from `ui_map.py`), pad 4-8 px. For controls OCR cannot see, or to double-check,
    `python3 scripts/sheet.py grid out.png a.png b.png c.png d.png` draws a pixel grid labelled in original coordinates. Downscale giant images (<=1600 px wide)
    BEFORE running `ui_map.py` and scale nothing afterwards. Copy images to `<work>/img/`.

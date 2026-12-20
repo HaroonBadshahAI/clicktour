@@ -3,10 +3,12 @@
   "project": "Showcase: every template (sample)",
   "name": "Acme",
   "letter": "A",
-  "accent": "#7A28F6",
-  "accent2": "#3028F6",
+  "accent": "#3D70F0",
+  "accent2": "#108CD0",
   "bg": "#F6F6F8",
-  "bgStyle": "aurora"
+  "bgStyle": "aurora",
+  "logo": "img/logo.png",
+  "accentFrom": "logo"
  },
  "clips": [
   {

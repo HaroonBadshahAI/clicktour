@@ -137,3 +137,38 @@ class Themes(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Logo(unittest.TestCase):
+    """The animated graphics use the logo cropped from the screenshots."""
+
+    def test_find_and_crop_on_sample(self):
+        import subprocess, sys, tempfile, shutil, json as _j
+        src = os.path.join(ROOT, 'skills', 'clicktour', 'examples', 'acme-tasks')
+        scripts = os.path.join(ROOT, 'skills', 'clicktour', 'scripts')
+        with tempfile.TemporaryDirectory() as tmp:
+            work = os.path.join(tmp, 'w')
+            shutil.copytree(src, work)
+            shot = os.path.join(work, 'img', 'board.png')
+            out = subprocess.run([sys.executable, os.path.join(scripts, 'logo.py'), 'find', shot, '--out', os.path.join(tmp, 'c.png')],
+                                 capture_output=True, text=True, check=True).stdout
+            self.assertIn('16,22,30,30', out)
+            proj = os.path.join(work, 'project.json')
+            subprocess.run([sys.executable, os.path.join(scripts, 'logo.py'), 'crop', shot, '--box', '16,22,30,30',
+                            '--out', os.path.join(work, 'img', 'logo2.png'), '--write', proj], capture_output=True, text=True, check=True)
+            brand = _j.load(open(proj))['brand']
+            self.assertEqual(brand['logo'], 'img/logo2.png')
+            self.assertEqual(brand['accentFrom'], 'logo')
+            r = subprocess.run([sys.executable, os.path.join(scripts, 'validate.py'), proj], capture_output=True, text=True)
+            self.assertNotIn('error', r.stdout.split('clips checked:')[-1].replace('0 error(s)', ''))
+
+    def test_template_uses_logo_everywhere(self):
+        t = open(os.path.join(ROOT, 'skills', 'clicktour', 'assets', 'template.html'), encoding='utf-8').read()
+        self.assertNotIn('${esc(B.letter)}', t)
+        self.assertGreaterEqual(t.count('brandMark(B)'), 6)
+
+    def test_icon(self):
+        from PIL import Image
+        im = Image.open(os.path.join(ROOT, '.claude-plugin', 'icon.png'))
+        self.assertEqual(im.size, (512, 512))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, 'docs', 'index.html')))

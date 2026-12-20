@@ -96,9 +96,29 @@ def data_uri(path, max_width=1500):
     return f'data:image/{kind};base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
 
 
+def logo_uri(path, max_side=320):
+    """The brand logo keeps its transparency, so it is stored as PNG rather than as a flattened screenshot."""
+    from PIL import Image
+
+    with Image.open(path) as raw:
+        im = raw.convert('RGBA')
+    if max(im.size) > max_side:
+        k = max_side / max(im.size)
+        im = im.resize((round(im.width * k), round(im.height * k)))
+    buf = io.BytesIO()
+    im.save(buf, 'PNG')
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+
 def embed_images(project, base):
     """Store each screenshot once in project["assets"], keyed by the path the clips already use."""
     assets = project.setdefault('assets', {})
+    logo = (project.get('brand') or {}).get('logo')
+    if isinstance(logo, str) and logo and not logo.startswith(('data:', 'blob:')) and logo not in assets:
+        try:
+            assets[logo] = logo_uri(os.path.join(base, logo))
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f'error: cannot read brand logo "{logo}" (path relative to the project file): {exc}')
     for obj in image_objects(project):
         src = obj['src']
         if src.startswith(('data:', 'blob:')) or src in assets:

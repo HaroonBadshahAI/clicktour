@@ -1,4 +1,9 @@
 # Changelog
+## 1.2.0
+- The animated graphics now use the app's real logo from the screenshots instead of a letter: new `scripts/logo.py` (`find`, `crop`, `use`) saves a transparent `img/logo.png` and sets `brand.logo`. Title card, end card, logo reveal, toast, sync and reveal clips show it.
+- The logo's own colour is the first choice for `brand.accent`; `palette.py` keeps it and takes the gradient partner and background from the UI.
+- `validate.py` checks the logo file and warns when a project has no logo.
+- New plugin icon (`.claude-plugin/icon.png`, source `docs/icon.svg`), showcase page (`docs/index.html`, `SHOWCASE.md`) and social preview image.
 ## 1.1.0
 - Six look presets (`brand.theme`): lime-studio, neon-vault, archival-print, grid-contrast, signal-emerald, crescent-rtl (Arabic/Urdu, right to left). Fonts are embedded per theme.
 - Three new `hyper_caption` styles: frost, pure, fade.
