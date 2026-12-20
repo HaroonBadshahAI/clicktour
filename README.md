@@ -1,3 +1,5 @@
+> ⭐ **If clicktour helps you, please star this repo** — it helps other Claude Code users find it.
+
 <p align="center"><img src="docs/icon.svg" width="112" alt="clicktour icon"></p>
 
 # Clicktour
