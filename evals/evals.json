@@ -1,83 +1,106 @@
 {
- "skill": "clicktour",
- "cases": [
-  {
-   "id": "trigger-basic",
-   "prompt": "Here are 5 screenshots of our app's onboarding. Make a tutorial from these screenshots.",
-   "should_trigger": true,
-   "expect": [
-    "inventories images",
-    "builds screen map",
-    "delivers one HTML player",
-    "lists missing shots or guessed links"
-   ]
-  },
-  {
-   "id": "trigger-phrase",
-   "prompt": "Turn these screens into a how-to video, click by click.",
-   "should_trigger": true,
-   "expect": [
-    "uses ui_walk clips",
-    "adds credit chip",
-    "runs validate.py"
-   ]
-  },
-  {
-   "id": "no-invention",
-   "prompt": "Make a tutorial from these 2 screenshots and show the final report being generated.",
-   "should_trigger": true,
-   "expect": [
-    "does not invent a report screen",
-    "leaves placeholder and names the missing shot"
-   ]
-  },
-  {
-   "id": "theme-and-captions",
-   "prompt": "Make a tutorial from these screenshots in a dark neon look with frosted captions.",
-   "should_trigger": true,
-   "expect": [
-    "sets brand.theme to neon-vault",
-    "uses hyper_caption style frost",
-    "runs validate.py with no errors"
-   ]
-  },
-  {
-   "id": "arabic-rtl",
-   "prompt": "Make this tutorial from my screenshots with Arabic text, right to left.",
-   "should_trigger": true,
-   "expect": [
-    "sets brand.theme to crescent-rtl",
-    "writes the on-screen text in Arabic",
-    "checks the result visually"
-   ]
-  },
-  {
-   "id": "negative-edit",
-   "prompt": "Trim the first 10 seconds off my screen recording mp4.",
-   "should_trigger": false,
-   "expect": [
-    "skill not used"
-   ]
-  },
-  {
-   "id": "negative-design",
-   "prompt": "Design a new settings screen for my app.",
-   "should_trigger": false,
-   "expect": [
-    "skill not used"
-   ]
-  },
-  {
-   "id": "brand-logo-from-screenshot",
-   "prompt": "Make a tutorial from these screenshots of our app. Use our real logo and brand colours, not a letter.",
-   "should_trigger": true,
-   "expect": [
-    "runs logo.py find and views the candidate sheet",
-    "crops the logo with logo.py crop and sets brand.logo",
-    "accent comes from the logo, other colours from palette.py",
-    "asks for a logo file only when no logo is visible",
-    "never invents or redraws a logo"
-   ]
-  }
- ]
+  "skill": "clicktour",
+  "cases": [
+    {
+      "id": "trigger-basic",
+      "prompt": "Here are 5 screenshots of our app's onboarding. Make a tutorial from these screenshots.",
+      "should_trigger": true,
+      "expect": [
+        "inventories images",
+        "builds screen map",
+        "delivers one HTML player",
+        "lists missing shots or guessed links"
+      ]
+    },
+    {
+      "id": "trigger-phrase",
+      "prompt": "Turn these screens into a how-to video, click by click.",
+      "should_trigger": true,
+      "expect": [
+        "uses ui_walk clips",
+        "adds credit chip",
+        "runs validate.py"
+      ]
+    },
+    {
+      "id": "no-invention",
+      "prompt": "Make a tutorial from these 2 screenshots and show the final report being generated.",
+      "should_trigger": true,
+      "expect": [
+        "does not invent a report screen",
+        "leaves placeholder and names the missing shot"
+      ]
+    },
+    {
+      "id": "theme-and-captions",
+      "prompt": "Make a tutorial from these screenshots in a dark neon look with frosted captions.",
+      "should_trigger": true,
+      "expect": [
+        "sets brand.theme to neon-vault",
+        "uses hyper_caption style frost",
+        "runs validate.py with no errors"
+      ]
+    },
+    {
+      "id": "arabic-rtl",
+      "prompt": "Make this tutorial from my screenshots with Arabic text, right to left.",
+      "should_trigger": true,
+      "expect": [
+        "sets brand.theme to crescent-rtl",
+        "writes the on-screen text in Arabic",
+        "checks the result visually"
+      ]
+    },
+    {
+      "id": "negative-edit",
+      "prompt": "Trim the first 10 seconds off my screen recording mp4.",
+      "should_trigger": false,
+      "expect": [
+        "skill not used"
+      ]
+    },
+    {
+      "id": "negative-design",
+      "prompt": "Design a new settings screen for my app.",
+      "should_trigger": false,
+      "expect": [
+        "skill not used"
+      ]
+    },
+    {
+      "id": "brand-logo-from-screenshot",
+      "prompt": "Make a tutorial from these screenshots of our app. Use our real logo and brand colours, not a letter.",
+      "should_trigger": true,
+      "expect": [
+        "runs logo.py find and views the candidate sheet",
+        "crops the logo with logo.py crop and sets brand.logo",
+        "accent comes from the logo, other colours from palette.py",
+        "asks for a logo file only when no logo is visible",
+        "never invents or redraws a logo"
+      ]
+    },
+    {
+      "id": "arabic-rtl-version",
+      "prompt": "Make this tutorial in Arabic with right-to-left captions. Use the same screenshots.",
+      "should_trigger": true,
+      "expect": [
+        "runs localize.py extract and translates every on-screen line into Arabic",
+        "applies it so brand.theme is crescent-rtl and the logo and colours are kept",
+        "keeps commands, file names and brand names in Latin",
+        "runs localize.py check and validate.py, and looks at stills",
+        "says there is no Arabic voice-over"
+      ]
+    },
+    {
+      "id": "english-voiceover",
+      "prompt": "Add a male English voice-over to the finished tutorial.",
+      "should_trigger": true,
+      "expect": [
+        "writes narration per scene from what is on screen only",
+        "runs voiceover.py --check and --fit when a line is too long, then re-renders",
+        "runs voiceover.py with --video to make the voiced MP4",
+        "tells the user the voice was not heard and to listen once for names and numbers"
+      ]
+    }
+  ]
 }

@@ -172,3 +172,29 @@ class Logo(unittest.TestCase):
         im = Image.open(os.path.join(ROOT, '.claude-plugin', 'icon.png'))
         self.assertEqual(im.size, (512, 512))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'docs', 'index.html')))
+
+
+class VoiceAndLocalize(unittest.TestCase):
+    def run_script(self, *args):
+        return subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', *args[:1])] + list(args[1:]), capture_output=True, text=True, cwd=SKILL)
+
+    def test_voiceover_check_runs_without_models(self):
+        r = self.run_script('voiceover.py', 'examples/acme-tasks/project.json', '--check')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('lines', r.stdout)
+
+    def test_localize_roundtrip(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        s, a, o = os.path.join(d, 's.json'), os.path.join(d, 'a.json'), os.path.join(d, 'out.json')
+        r = self.run_script('localize.py', 'extract', 'examples/acme-tasks/project.json', s)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        strings = json.load(open(s, encoding='utf-8'))
+        self.assertGreater(len(strings), 20)
+        json.dump({k: '\u0639 ' + v for k, v in strings.items()}, open(a, 'w', encoding='utf-8'), ensure_ascii=False)
+        r = self.run_script('localize.py', 'apply', 'examples/acme-tasks/project.json', a, o)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.load(open(o, encoding='utf-8'))
+        self.assertEqual(out['brand']['theme'], 'crescent-rtl')
+        self.assertTrue(out['brand']['keepBrandColors'])
+        self.assertEqual(self.run_script('localize.py', 'check', o).returncode, 0)

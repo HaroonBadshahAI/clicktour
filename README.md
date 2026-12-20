@@ -4,7 +4,7 @@
 
 Turn app screenshots into an animated, click-by-click tutorial. No script and no screen recording needed. Claude studies each screen, works out the steps from what is visible, and builds scenes with zoom, a cursor, numbered highlights and captions.
 
-**You get:** one self-contained HTML player that works offline on desktop and phone, with in-browser 1080p MP4 export. Optional extras: rendered MP4/MOV clips for your video editor and suggested voice-over notes per scene.
+**You get:** one self-contained HTML player that works offline on desktop and phone, with in-browser 1080p MP4 export. Optional extras: rendered MP4/MOV clips for your video editor an **English voice-over** (male or female, added offline with `voiceover.py`), and an **Arabic / right-to-left version** (captions and layout converted with `localize.py`).
 
 ## Real output
 
@@ -105,3 +105,7 @@ Support: GitHub Issues. Security reports: see SECURITY.md. Maintenance and polic
 
 ## Licence
 MIT. Bundled fonts and the MP4 muxer are listed in THIRD-PARTY.md inside the skill folder. The sample app and its screenshots are fictional and made for this plugin.
+
+## Voice-over and Arabic (new in 1.3)
+- **English voice-over:** put a line in each clip's `narration` (or ask Claude to write them from the screens), then `python3 scripts/voiceover.py project.json --video tutorial.mp4`. Voices: `am_michael`, `am_adam`, `bm_george` (male), `af_heart`, `bf_emma` (female). The voice (about 350 MB) downloads once and runs on your machine. Listen once for names and numbers.
+- **Arabic captions and layout:** `localize.py extract` lists every on-screen line, Claude translates them, `localize.py apply` writes the project with the right-to-left `crescent-rtl` theme. Your logo and colours stay. There is no Arabic voice-over.

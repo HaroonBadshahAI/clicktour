@@ -9,7 +9,7 @@ Effective 2026-12-20. Applies to the clicktour plugin.
 
 **Retention:** files stay where you save them. Delete the output folder to remove them. The plugin stores nothing elsewhere. The player may remember playback preferences (speed, autoplay, loop) in your own browser storage.
 
-**Network:** the generated player works offline. The plugin makes no network calls of its own.
+**Network:** the generated player works offline. The plugin makes no network calls of its own, with one optional exception: the first time you run `voiceover.py`, it downloads the English voice model from GitHub (about 350 MB, once). Nothing of yours is uploaded, and the voice runs on your machine.
 
 **Sensitive content:** screenshots can contain personal or confidential data. Review tutorials before sharing, and blank out sensitive fields in the screenshots first.
 

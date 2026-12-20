@@ -14,6 +14,7 @@
 - One HTML player that works offline, on desktop and phone, with in-browser HD MP4 export.
 - The app's real logo and colours, taken from your screenshots.
 - 50 clip types, 6 themes (two dark, one right-to-left), 6 caption styles.
+- Optional English voice-over (male or female, added offline) and an Arabic version with right-to-left captions and layout.
 - Honest by design: every step is backed by something visible in a screenshot.
 
 ## See it move

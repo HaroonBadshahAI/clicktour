@@ -1,6 +1,6 @@
 ---
 name: "clicktour"
-version: "1.2.0"
+version: "1.3.0"
 description: "This skill should be used when the user provides app or software screenshots (or a UI image pack) and asks to \"make a tutorial from these screenshots\", \"turn these screens into a how-to video\", \"create a click-by-click walkthrough\", \"animate this UI flow\", or \"build a software tutorial without recording\". Studies each screen, works out the steps from visible evidence, and builds an animated walkthrough (zoom, cursor, numbered highlights, captions, recap, end card) delivered as one offline HTML player with in-browser 1080p MP4 export. Not for editing existing videos or for designing new UI."
 ---
 
@@ -42,7 +42,7 @@ Required: Python 3 with Pillow (palette, validate, timing, review page). For rea
 - Keep real UI colours (screenshots, third-party logos). Brand colours apply to graphics only. The logo is the one the screenshots show: never a logo of another company, never a redrawn or invented mark.
 
 ## Workflow (input = screenshots only; no script)
-The scenes explain themselves from the screens. The creator records the voice-over afterwards, scene by scene, so nothing has to be matched to a script.
+The scenes explain themselves from the screens, so no script is needed. A voice-over (English) and an Arabic or other right-to-left version are optional steps 9 and 10.
 1. **Inventory.** Unzip every image pack (each in its own new folder; read any guide/shot-order file; filenames and numbering often give the order).
    Duplicate zips are common: compare before reading. Ask at most one question, and only if needed: what is the tutorial's goal / audience, if it is not obvious from the screens.
 2. **Understand the screens (screen map, flow, targets). Read `references/screen-analysis.md` first.**
@@ -90,16 +90,16 @@ The scenes explain themselves from the screens. The creator records the voice-ov
    Fix, re-check only what changed. Choose t at 70-80 % of a step.
 8. **Render all** in the background (it takes minutes): `nohup python3 scripts/render.py assets/template.html project.json out --workers 2 > log &`,
    poll `log`; then `ffprobe` every file (mp4: h264 1920×1080 yuv420p; mov: png rgba; right durations).
-9. **Voice-over (optional).** `python3 scripts/voiceover_notes.py project.json` writes suggested lines per scene, taken only from what the scene shows, with a flag where a line is too long for its scene. The creator can read, rewrite or ignore them, and records one take per scene. If a voice runs longer, `auto_timing.py --pace slow` and re-render.
-10. **Package.** `python3 scripts/render.py assets/template.html project.json out --zip 28 --name <Tutorial>_Graphics` (README with
+9. **Voice-over (optional, English).** Offer it when the user wants narration. `python3 scripts/voiceover_notes.py project.json` writes suggested lines per scene, taken only from what the scene shows. Edit them into each clip's `"narration"` (or a `lines.json`), then `python3 scripts/voiceover.py project.json --check`. If a line is longer than its scene, `--fit` lengthens that scene and the clips are re-rendered. Join the clips into one MP4 (or use the exported one) and run `python3 scripts/voiceover.py project.json --video tutorial.mp4 --voice am_michael`. It downloads the voice once (about 350 MB), runs offline, and writes `tutorial-voiceover.mp4`. Say plainly that the voice was not heard by Claude: the creator must listen once for names and numbers. Never read private text aloud that is not on screen.
+10. **Arabic / right-to-left version (optional).** For "in Arabic", "RTL", "translate the captions": `python3 scripts/localize.py extract project.json strings.json`, translate every value into Arabic (keep keys, `*stars*`, `{braces}`; keep commands, file names, URLs and brand names in Latin), `python3 scripts/localize.py apply project.json strings.ar.json project.ar.json`, then `localize.py check`, `validate.py`, re-render and look at stills: the stage must read right to left with the logo and colours unchanged. Screenshots stay as they are. There is no Arabic voice-over; offer captions only or the creator's own recording.
+11. **Package.** `python3 scripts/render.py assets/template.html project.json out --zip 28 --name <Tutorial>_Graphics` (README with
    placement per clip) and send the zips.
-11. **Review + export page.** `python3 scripts/build_preview.py project.json preview.html` writes the single self-contained file. Deliver it
+12. **Review + export page.** `python3 scripts/build_preview.py project.json preview.html` writes the single self-contained file. Deliver it
    in whatever way the host allows (attach the .html, host it, or publish it). Claude Artifacts: add `--fragment`, publish, then declare the
    `downloads` capability so Save MP4 works. Self-test: `python3 scripts/test_clips.py preview.html` steps every clip through its timeline (errors, NaN, motion, clipping); add `--defaults` to test every template type. Optional headless export check: `python3 scripts/test_export.py preview.html <clip_id>` → `test_out.mp4`; confirm
    with ffprobe (H.264 High, 1920×1080, 30 fps) and by viewing one frame.
-12. Hand over: what was built, which flow links were evidence-based and which were guesses, which shots are still missing, the honesty caveats (placeholders, labelled demo UI, anything not visible in the screenshots), what
-   still needs the creator's own footage, and that the voice-over is recorded per scene afterwards (scenes are timed to their on-screen text,
-   not to the narration).
+13. Hand over: what was built, which flow links were evidence-based and which were guesses, which shots are still missing, the honesty caveats (placeholders, labelled demo UI, anything not visible in the screenshots), what
+   still needs the creator's own footage, and whether a voice-over or an Arabic version was made (scenes are timed to their on-screen text; `voiceover.py --fit` adjusts lengths to the narration).
 
 ## Additional resources
 - `references/clip-types.md` — every clip type and its props (read before writing `project.json`).
