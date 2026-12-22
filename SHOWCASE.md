@@ -31,4 +31,4 @@
 
 ## Links
 - [README](README.md) · [Privacy](PRIVACY.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
-- Web version of this page: `docs/index.html` (enable GitHub Pages, source: `main` branch, `/docs` folder).
+- [Web version of this page](https://haroonbadshahai.github.io/clicktour/)

@@ -20,19 +20,19 @@ Selected scenes from the same sample tutorial: board tour, click highlight, form
 
 ![Contact sheet of five scenes from the sample tutorial](docs/demo-scenes.jpg)
 
-## Your app's own logo and colours (new in 1.2)
+## Your app's own logo and colours
 The skill finds the logo in the screenshots, crops it with a transparent background and uses it on every title, end card and logo reveal. Its colour becomes the accent; other colours come from the UI. A logo file you provide takes priority. It never invents or redraws a mark.
 
 ![Screenshot, cropped logo with colour swatches, and the resulting title card](docs/brand-from-screenshot.jpg)
 
 More pictures and the install commands are on the [showcase page](SHOWCASE.md).
 
-## Looks: themes, caption styles and extra clips (new in 1.1)
+## Looks: themes, caption styles and extra clips
 Pick a mood with one setting (`"theme"` in the project's `brand`). Six presets, light and dark, including a right-to-left theme for Arabic and Urdu. Rendered by this plugin with its default sample text:
 
 ![Six theme presets: lime-studio, neon-vault, archival-print, grid-contrast, signal-emerald and crescent-rtl](docs/themes.jpg)
 
-Three new caption styles (`frost`, `pure`, `fade`) and thirteen new clips for UI flows and effects (50 clip types in total):
+13 caption styles (including `frost`, `pure` and `fade`) and 50 clip types, among them these for UI flows and effects:
 
 ![Thirteen new clips: form fill, press, load meter, dialog, passcode, search filter, save, chart, marquee, marker slash, node bridge, proof drop and kinetic word](docs/new-clips.jpg)
 
@@ -45,20 +45,15 @@ Details: `skills/clicktour/references/themes-and-captions.md`.
 /plugin install clicktour@clicktour-marketplace
 ```
 
-Try it from a local folder first: `claude --plugin-dir ./clicktour-plugin`
+Then run `/clicktour:make-tutorial ./screenshots`, or just ask for a tutorial from your screenshots.
 
-## Names
-- Marketplace: `clicktour-marketplace`
-- Plugin: `clicktour`
-- Skill: `clicktour` (loads when you ask for a tutorial from screenshots)
-- Command: `/make-tutorial` (also `/clicktour:make-tutorial`)
+To try it from a local copy first: `git clone https://github.com/HaroonBadshahAI/clicktour`, then `claude --plugin-dir ./clicktour`.
 
 ## Example prompts
 1. "Here are 6 screenshots of our app's signup flow. Make a click-by-click tutorial from these screenshots."
 2. "Turn these settings screens into a short how-to, fast and punchy, for Shorts." (uses the `hyper` motion style)
 3. `/make-tutorial ./screens "Show a new user how to invite a teammate"`
 4. "Make a tutorial from these 2 screenshots and show the final report." (The plugin will not invent the report. It leaves a marked placeholder and tells you which screenshot is still missing.)
-
 5. "Make this tutorial in the neon-vault theme with frosted captions." (applies a theme preset and the `frost` caption style)
 
 ## How it works
@@ -73,6 +68,10 @@ It is a deterministic renderer, not a generative model: it never creates images 
 - Invent results, numbers, reports or UI that the screenshots do not show.
 - Edit existing videos or design new interfaces.
 - Upload your screenshots anywhere.
+
+## Voice-over and Arabic
+- **English voice-over:** put a line in each clip's `narration` (or ask Claude to write them from the screens), then `python3 scripts/voiceover.py project.json --video tutorial.mp4` (packages and the one-time download are listed above). Voices: `am_michael`, `am_adam`, `bm_george` (male), `af_heart`, `bf_emma` (female). The voice (about 350 MB) downloads once and runs on your machine. Listen once for names and numbers.
+- **Arabic captions and layout:** `localize.py extract` lists every on-screen line, Claude translates them, `localize.py apply` writes the project with the right-to-left `crescent-rtl` theme. Your logo and colours stay. There is no Arabic voice-over.
 
 ## Requirements
 You install these yourself; the plugin never installs anything.
@@ -119,7 +118,3 @@ Support: GitHub Issues. Security reports: see SECURITY.md. Maintenance and polic
 
 ## Licence
 MIT. Bundled fonts and the MP4 muxer are listed in THIRD-PARTY.md inside the skill folder, with their licence texts in its `licenses` folder. The sample app and its screenshots are fictional and made for this plugin.
-
-## Voice-over and Arabic (new in 1.3)
-- **English voice-over:** put a line in each clip's `narration` (or ask Claude to write them from the screens), then `python3 scripts/voiceover.py project.json --video tutorial.mp4` (packages and the one-time download are listed above). Voices: `am_michael`, `am_adam`, `bm_george` (male), `af_heart`, `bf_emma` (female). The voice (about 350 MB) downloads once and runs on your machine. Listen once for names and numbers.
-- **Arabic captions and layout:** `localize.py extract` lists every on-screen line, Claude translates them, `localize.py apply` writes the project with the right-to-left `crescent-rtl` theme. Your logo and colours stay. There is no Arabic voice-over.
