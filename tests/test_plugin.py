@@ -44,7 +44,8 @@ class Readme(unittest.TestCase):
         self.assertGreater(len(r.split()), 40)
         self.assertGreaterEqual(r.count('![') , 3)
         for m in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', r):
-            self.assertTrue(os.path.exists(os.path.join(ROOT, m)), m)
+            if not m.startswith('https://'):  # status badges are web images
+                self.assertTrue(os.path.exists(os.path.join(ROOT, m)), m)
         self.assertIn('Example prompts', r)
 
     def test_binary_files_allowed_types(self):
