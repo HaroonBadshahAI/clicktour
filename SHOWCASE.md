@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.svg" width="120" alt="clicktour icon"></p>
+![clicktour icon](docs/icon.svg)
 
 # clicktour showcase
 

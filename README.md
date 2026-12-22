@@ -1,6 +1,6 @@
 > ⭐ **If clicktour helps you, please star this repo** — it helps other Claude Code users find it.
 
-<p align="center"><img src="docs/icon.svg" width="112" alt="clicktour icon"></p>
+![clicktour icon](docs/icon.svg)
 
 # Clicktour
 
@@ -75,15 +75,27 @@ It is a deterministic renderer, not a generative model: it never creates images 
 - Upload your screenshots anywhere.
 
 ## Requirements
-- Required: Python 3 and Pillow.
-- Optional: numpy, OpenCV and tesseract (better screen reading); Playwright with Chromium and ffmpeg (rendered MP4/MOV clips and stills).
+You install these yourself; the plugin never installs anything.
+
+| Needed for | Packages |
+|---|---|
+| Everything | Python 3 and Pillow: `pip install pillow` |
+| Better screen reading (optional) | `pip install numpy opencv-python`, and the `tesseract` program |
+| Rendered MP4/MOV clips and stills (optional) | `pip install playwright`, then `playwright install chromium`, and the `ffmpeg` program |
+| Voice-over (optional) | `pip install kokoro-onnx soundfile`, and `ffmpeg` |
+
 - Check your setup: `python3 skills/clicktour/scripts/check_env.py`
 - MP4 export inside the player needs desktop Chrome or Edge (or Chrome on Android). Other browsers can still play, scrub and edit.
 
+## Without a shell
+On a phone chat app or any agent that cannot run code, download the generic player `clicktour-viewer.html` from the [latest release](https://github.com/HaroonBadshahAI/clicktour/releases/latest), paste the project JSON into it and add your screenshots there.
+
 ## What the plugin runs, reads and sends
-- Runs local Python scripts on the images you provide, and Chromium through Playwright if you ask for rendered clips.
-- Reads only the screenshots and project files you point it at.
-- Network: none by the plugin itself. The generated player is fully offline (fonts, video encoder and screenshots are embedded). Installing optional Python packages uses your normal package index.
+- Runs local Python scripts on the images you provide. They start `ffmpeg`, `tesseract` and Chromium (through Playwright) on your machine when those features are used.
+- Reads only the screenshots and project files you point it at, plus its own bundled fonts and templates.
+- Writes the files it creates where you ask, and temporary files in your system temp folder.
+- **One download:** the first voice-over run fetches two voice files (about 350 MB) from `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/` into `~/.cache/clicktour/voices`. They are model data, checked against fixed SHA-256 hashes. Nothing of yours is uploaded.
+- No other network use: the generated player is fully offline (fonts, video encoder and screenshots are embedded).
 - No hooks, no MCP servers, no background processes, no telemetry.
 
 See PRIVACY.md for details.
@@ -103,11 +115,11 @@ More in the skill's troubleshooting reference. Open an issue for anything else: 
 Support: GitHub Issues. Security reports: see SECURITY.md. Maintenance and policy notes: see COMPLIANCE.md.
 
 ## Development
-`python3 -m unittest discover -s tests` checks the manifests, skill structure, sample project and that the bundled player is in sync. CI runs the same on every push. Behaviour cases are in `evals/evals.json`.
+`python3 -m unittest discover -s tests` checks the manifests, skill structure, sample project, the directory rules and the rendering (the rendering tests need Playwright). CI runs the same on every push. Behaviour cases are in `evals/evals.json`.
 
 ## Licence
-MIT. Bundled fonts and the MP4 muxer are listed in THIRD-PARTY.md inside the skill folder. The sample app and its screenshots are fictional and made for this plugin.
+MIT. Bundled fonts and the MP4 muxer are listed in THIRD-PARTY.md inside the skill folder, with their licence texts in its `licenses` folder. The sample app and its screenshots are fictional and made for this plugin.
 
 ## Voice-over and Arabic (new in 1.3)
-- **English voice-over:** put a line in each clip's `narration` (or ask Claude to write them from the screens), then `python3 scripts/voiceover.py project.json --video tutorial.mp4`. Voices: `am_michael`, `am_adam`, `bm_george` (male), `af_heart`, `bf_emma` (female). The voice (about 350 MB) downloads once and runs on your machine. Listen once for names and numbers.
+- **English voice-over:** put a line in each clip's `narration` (or ask Claude to write them from the screens), then `python3 scripts/voiceover.py project.json --video tutorial.mp4` (packages and the one-time download are listed above). Voices: `am_michael`, `am_adam`, `bm_george` (male), `af_heart`, `bf_emma` (female). The voice (about 350 MB) downloads once and runs on your machine. Listen once for names and numbers.
 - **Arabic captions and layout:** `localize.py extract` lists every on-screen line, Claude translates them, `localize.py apply` writes the project with the right-to-left `crescent-rtl` theme. Your logo and colours stay. There is no Arabic voice-over.

@@ -167,5 +167,10 @@ def font_css(theme=None):
             if face not in seen:
                 seen.add(face)
                 faces.append(face)
-    return '\n'.join(_face(*f) for f in faces) + '\n'
+    notes = []
+    for stem in dict.fromkeys(f[1] for f in faces):
+        with open(os.path.join(ASSETS, '..', 'licenses', f'{stem}-OFL.txt'), encoding='utf-8') as lic:
+            notes.append(lic.readline().strip())
+    head = '/*! Fonts under the SIL Open Font License 1.1 (https://openfontlicense.org)\n' + '\n'.join(notes) + '\n*/\n'
+    return head + '\n'.join(_face(*f) for f in faces) + '\n'
 

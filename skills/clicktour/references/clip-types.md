@@ -62,7 +62,7 @@ The templates are **light theme**: keep `bg` light (`validate.py` warns when it 
 so any frame can be drawn in any order; that is what keeps `render.py` and the in-browser exporter deterministic.
 Helpers: `E()` element, `tr()` translate/scale/opacity, `S()`, `P(t,a,b)` 0-1 progress, `eo/eio/eb` easing, `L()` lerp, `cl()` clamp,
 `io(t,dur)` enter/exit fade, `fmt()` text with `*accent*`, `esc()`, `icon(name,size,stroke)`, `imgSrc(path)` for screenshots, `CURSOR`.
-Afterwards add rules to `validate.py`, a duration to `auto_timing.py`, a row here, and run `scripts/build_viewer.py`.
+Afterwards add rules to `validate.py`, a duration to `auto_timing.py`, a row here, and run `scripts/build_viewer.py` and attach the file to the next release.
 
 ## Classic overlay and full-screen types
 Every clip in a project is `{"id", "type", "dur", "note", "props"}`.

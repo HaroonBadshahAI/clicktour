@@ -15,6 +15,7 @@ English only. For an Arabic tutorial, localize.py converts the captions and the 
 Nothing is sent anywhere. Listen once afterwards: check names and numbers.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -32,6 +33,9 @@ from voiceover_notes import plain
 LEAD, TAIL = 0.4, 0.5
 WPS = 2.5
 KOKORO = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
+# SHA-256 of the two files in the release above; a download or cached copy that differs is refused
+MODEL_SHA256 = '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5'
+VOICES_SHA256 = 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d'
 DEFAULT_VOICE = 'am_michael'
 SPOKEN = {'clicktour': 'Click tour', 'haroonbuilds': 'Haroon builds'}  # how English TTS should say brand names
 
@@ -42,16 +46,29 @@ def cache_dir():
     return d
 
 
-def fetch(url, dest):
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def fetch(url, dest, digest):
     if dest.exists():
+        if sha256(dest) != digest:
+            sys.exit(f'error: {dest} does not match the expected SHA-256. Delete it and run again.')
         return dest
-    print(f'downloading {url.rsplit("/", 1)[-1]} (one time) ...', flush=True)
+    print(f'downloading {url.rsplit("/", 1)[-1]} (one time) from {url} ...', flush=True)
     tmp = dest.with_suffix(dest.suffix + '.part')
     try:
         urllib.request.urlretrieve(url, tmp)
     except Exception as e:
         tmp.unlink(missing_ok=True)
         sys.exit(f'error: could not download {url}\n  {e}\n  Download it by hand and put it at {dest}')
+    if sha256(tmp) != digest:
+        tmp.unlink()
+        sys.exit(f'error: {url} does not match the expected SHA-256, so it was deleted')
     tmp.rename(dest)
     return dest
 
@@ -60,7 +77,7 @@ def need(mod, pip):
     try:
         return __import__(mod)
     except ImportError:
-        sys.exit(f'error: this voice needs {pip}: pip install {pip}')
+        sys.exit(f'error: this voice needs the Python package {pip}. See Requirements in the README.')
 
 
 def spoken(text):
@@ -74,8 +91,8 @@ def synth_en(lines, voice, outdir):
     sf = need('soundfile', 'soundfile')
     kokoro = need('kokoro_onnx', 'kokoro-onnx')
     d = cache_dir()
-    model = fetch(KOKORO + 'kokoro-v1.0.onnx', d / 'kokoro.onnx')
-    voices = fetch(KOKORO + 'voices-v1.0.bin', d / 'voices.bin')
+    model = fetch(KOKORO + 'kokoro-v1.0.onnx', d / 'kokoro.onnx', MODEL_SHA256)
+    voices = fetch(KOKORO + 'voices-v1.0.bin', d / 'voices.bin', VOICES_SHA256)
     k = kokoro.Kokoro(str(model), str(voices))
     out = {}
     for cid, text in lines.items():

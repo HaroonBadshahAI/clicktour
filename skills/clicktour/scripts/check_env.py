@@ -7,11 +7,11 @@ def mod(n):
     except Exception: return False
 
 checks = [
-    ("Pillow", mod("PIL"), True, "pip install pillow"),
-    ("numpy", mod("numpy"), False, "pip install numpy"),
-    ("OpenCV", mod("cv2"), False, "pip install opencv-python"),
+    ("Pillow", mod("PIL"), True, "Python package pillow"),
+    ("numpy", mod("numpy"), False, "Python package numpy"),
+    ("OpenCV", mod("cv2"), False, "Python package opencv-python"),
     ("tesseract", bool(shutil.which("tesseract")), False, "install tesseract-ocr"),
-    ("Playwright", mod("playwright"), False, "pip install playwright && playwright install chromium"),
+    ("Playwright", mod("playwright"), False, "Python package playwright, plus its Chromium browser"),
     ("ffmpeg", bool(shutil.which("ffmpeg")), False, "install ffmpeg"),
 ]
 bad = False

@@ -15,7 +15,7 @@ A theme is a look preset: colours, background style, text colours and fonts. Set
 Rules
 - Pick one theme per tutorial. Mixing themes between clips is not supported.
 - Dark themes (`neon-vault`, `signal-emerald`) turn white cards into the theme card colour and dark text into light text. Screenshots are never recoloured.
-- Fonts are embedded only for the theme in use, so previews stay small. The bundled generic player (assets/viewer.html) embeds only Inter and JetBrains Mono; a themed project built with `build_preview.py` carries its theme fonts.
+- Fonts are embedded only for the theme in use, so previews stay small. The bundled generic player (`clicktour-viewer.html`) embeds only Inter and JetBrains Mono; a themed project built with `build_preview.py` carries its theme fonts.
 - `crescent-rtl` switches text direction to right to left and uses Arabic-script fonts. Write the on-screen text in Arabic or Urdu; layout boxes stay where they are, so check the result visually. Urdu uses the Naskh face (Nastaliq is not bundled because of its size).
 - Run `validate.py`: an unknown theme id is an error.
 

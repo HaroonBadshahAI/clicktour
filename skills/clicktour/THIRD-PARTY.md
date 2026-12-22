@@ -1,4 +1,6 @@
 # Third-party files bundled in this skill
+Full copyright notices and licence texts are in `licenses/`.
+
 | File | What | Licence |
 |---|---|---|
 | assets/fonts/inter-*.woff2 | Inter font (Rasmus Andersson) | SIL Open Font License 1.1 |

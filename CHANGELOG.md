@@ -1,4 +1,12 @@
 # Changelog
+## 1.3.1
+- Fixed: the `make-tutorial` command's `argument-hint` is quoted, so its frontmatter loads and `claude plugin validate` passes.
+- Added: licence texts for the bundled fonts and mp4-muxer in `skills/clicktour/licenses/`; generated pages carry the notices.
+- Changed: the generic `viewer.html` (over 256 KiB) is no longer in the plugin. It is built with `build_viewer.py` and attached to each GitHub release.
+- Fixed: font ligatures changed how code and commands looked; a differently shaped earlier screenshot (and the cursor) showed through the next one; a two-line warning title overlapped its text; number badges were cut off at window edges; dark themes drew captions with a white halo and letterboxed screenshots in light grey.
+- Added: directory listing fields in `plugin.json` (display name, icon, documentation, support and privacy links).
+- Security: voice model files are verified against fixed SHA-256 hashes.
+- Changed: the skill and scripts no longer print install commands or ask Claude to install anything; the README lists the requirements and discloses the one download.
 ## 1.3.0
 - New `scripts/voiceover.py`: adds an English voice-over (Kokoro, male or female, offline after a one-time download) to the finished video. Lines come from `narration` fields, a `lines.json` or the suggested notes; `--check` and `--fit` make the lines fit their scenes.
 - New `scripts/localize.py` (`extract`, `apply`, `check`): converts a tutorial to Arabic or another right-to-left language. It lists every on-screen line for translation, writes them back, switches to the `crescent-rtl` theme and keeps the logo and colours taken from the screenshots.

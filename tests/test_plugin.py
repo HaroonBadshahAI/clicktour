@@ -102,9 +102,13 @@ class Sample(unittest.TestCase):
                 r = self.run_script('-m', 'py_compile', os.path.join('scripts', fn))
                 self.assertEqual(r.returncode, 0, fn + r.stderr)
 
-    def test_viewer_up_to_date(self):
-        r = self.run_script('scripts/build_viewer.py', '--check')
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    def test_viewer_builds_on_demand(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, 'v.html')
+            r = self.run_script('scripts/build_viewer.py', '--out', out)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertGreater(os.path.getsize(out), 100_000)
 
 
 

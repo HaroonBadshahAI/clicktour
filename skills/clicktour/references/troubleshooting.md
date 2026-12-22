@@ -11,5 +11,5 @@
   fallback glyphs appear for arrows/↵.
 
 ## Changing the engine
-After editing `assets/template.html` or `assets/export-addon.html`, run `python3 scripts/build_viewer.py` (rebuilds `assets/viewer.html`),
-then run `python3 scripts/test_clips.py assets/viewer.html --defaults` to self-test every clip type.
+After editing `assets/template.html` or `assets/export-addon.html`, run `python3 scripts/build_viewer.py` (builds `clicktour-viewer.html`),
+then run `python3 scripts/test_clips.py clicktour-viewer.html --defaults` to self-test every clip type.

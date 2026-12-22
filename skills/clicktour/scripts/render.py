@@ -32,7 +32,7 @@ def _require_playwright():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        sys.exit('error: rendering needs Playwright: pip install playwright && playwright install chromium')
+        sys.exit('error: rendering needs Playwright and its Chromium browser. See Requirements in the README.')
     return sync_playwright
 
 

@@ -1,6 +1,6 @@
 ---
 description: Build an animated click-by-click tutorial from screenshots
-argument-hint: [folder-or-zip-of-screenshots] [optional goal, "arabic", "voiceover"]
+argument-hint: '[folder-or-zip-of-screenshots] [optional goal, "arabic", "voiceover"]'
 ---
 
 Use the `clicktour` skill to turn the screenshots at "$ARGUMENTS" (or those attached to this conversation) into an animated tutorial.
