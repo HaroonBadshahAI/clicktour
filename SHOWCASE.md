@@ -29,6 +29,9 @@
 ![Themes](docs/themes.jpg)
 ![Clips](docs/new-clips.jpg)
 
+## Support the project
+If clicktour is useful to you, please [star it on GitHub](https://github.com/HaroonBadshahAI/clicktour). It helps other people find it.
+
 ## Links
 - [README](README.md) · [Privacy](PRIVACY.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
 - [Web version of this page](https://haroonbadshahai.github.io/clicktour/)

@@ -1,8 +1,8 @@
-> ⭐ **If clicktour helps you, please star this repo** — it helps other Claude Code users find it.
-
 ![clicktour icon](docs/icon.svg)
 
 # Clicktour
+
+[![GitHub stars](https://img.shields.io/github/stars/HaroonBadshahAI/clicktour?style=flat&logo=github&label=Stars)](https://github.com/HaroonBadshahAI/clicktour/stargazers) [![Latest release](https://img.shields.io/github/v/release/HaroonBadshahAI/clicktour?label=Release)](https://github.com/HaroonBadshahAI/clicktour/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/HaroonBadshahAI/clicktour/ci.yml?branch=main&label=CI)](https://github.com/HaroonBadshahAI/clicktour/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-blue)](LICENSE)
 
 Turn app screenshots into an animated, click-by-click tutorial. No script and no screen recording needed. Claude studies each screen, works out the steps from what is visible, and builds scenes with zoom, a cursor, numbered highlights and captions.
 
@@ -115,6 +115,11 @@ Support: GitHub Issues. Security reports: see SECURITY.md. Maintenance and polic
 
 ## Development
 `python3 -m unittest discover -s tests` checks the manifests, skill structure, sample project, the directory rules and the rendering (the rendering tests need Playwright). CI runs the same on every push. Behaviour cases are in `evals/evals.json`.
+
+## Support the project
+Clicktour is free and open source. If it saves you time, please [star the repository](https://github.com/HaroonBadshahAI/clicktour). Stars help other people find the project and show which work is worth continuing.
+
+You can also help by [reporting a bug or suggesting a feature](https://github.com/HaroonBadshahAI/clicktour/issues), sharing a tutorial you made with it, or [contributing](CONTRIBUTING.md).
 
 ## Licence
 MIT. Bundled fonts and the MP4 muxer are listed in THIRD-PARTY.md inside the skill folder, with their licence texts in its `licenses` folder. The sample app and its screenshots are fictional and made for this plugin.
