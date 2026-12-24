@@ -28,6 +28,8 @@ class Manifest(unittest.TestCase):
         self.assertEqual(p['version'], m['plugins'][0]['version'])
         self.assertRegex(p['version'], r'^\d+\.\d+\.\d+$')
         self.assertEqual(p['name'], m['plugins'][0]['name'])
+        skill = load('skills/clicktour/SKILL.md')
+        self.assertIn('version: "%s"' % p['version'], skill.split('---')[1])
 
     def test_changelog_has_version(self):
         v = json.loads(load('.claude-plugin/plugin.json'))['version']

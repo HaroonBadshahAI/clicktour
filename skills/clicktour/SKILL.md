@@ -1,6 +1,6 @@
 ---
 name: "clicktour"
-version: "1.3.0"
+version: "1.3.1"
 description: "This skill should be used when the user provides app or software screenshots (or a UI image pack) and asks to \"make a tutorial from these screenshots\", \"turn these screens into a how-to video\", \"create a click-by-click walkthrough\", \"animate this UI flow\", or \"build a software tutorial without recording\". Studies each screen, works out the steps from visible evidence, and builds an animated walkthrough (zoom, cursor, numbered highlights, captions, recap, end card) delivered as one offline HTML player with in-browser 1080p MP4 export. Not for editing existing videos or for designing new UI."
 ---
 
