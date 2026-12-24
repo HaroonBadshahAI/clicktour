@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutorial Motion Graphics</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Reusable tutorial motion-graphics kit: project JSON (brand + clips) -> 1920x1080 animated clips. */
 :root{--bg:#0a0b0f;--panel:#12141b;--panel2:#1a1d27;--line:#262a37;--text:#eceef4;--muted:#8b92a3;--ui:#7A28F6;--ui2:#b794ff;--r:14px}
@@ -727,7 +726,7 @@ build(r,p,B,D){
  return t=>{const o=1-eio(P(t,D-.5,D));rise(kk,t,0,.5,16,o);rise(h,t,.1,.7,30,o);
   cs.forEach((c,i)=>{const a=P(t,.6+i*.25,1.1+i*.25),k=eo(P(t,.6+i*.25,2.3+i*.25)),v=c.s.value*k,d=c.s.decimals||0;c.num.textContent=(c.s.prefix||'')+v.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,',')+(c.s.suffix||'');tr(c.e,0,(1-eo(a))*50,1,eo(a)*o);c.ln.style.transform=`scaleX(${eo(P(t,1.4+i*.25,2+i*.25))})`})}}};
 
-T.timeline={alpha:false,label:'Horizontal timeline (2-6 milestones)',dur:10,props:{kicker:'ROADMAP',title:'From zero to *shipped*',items:[{time:'Day 1',label:'Install',sub:'Download and sign in'},{time:'Day 2',label:'Build',sub:'First project'},{time:'Day 3',label:'Ship',sub:'Share it'}]},
+T.timeline={alpha:false,label:'Horizontal timeline (2-6 milestones)',dur:10,props:{kicker:'ROADMAP',title:'From zero to *shipped*',items:[{time:'Day 1',label:'Set up',sub:'Create your account'},{time:'Day 2',label:'Build',sub:'First project'},{time:'Day 3',label:'Ship',sub:'Share it'}]},
 build(r,p,B,D){
  const it=(p.items||[]).slice(0,6),n=it.length||1,kk=KB(r,p.kicker,80),h=HD(r,p.title,130,64);
  const x0=250,x1=1670,y=580,dx=n>1?(x1-x0)/(n-1):0;
