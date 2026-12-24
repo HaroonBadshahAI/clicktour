@@ -221,3 +221,14 @@ class VoiceAndLocalize(unittest.TestCase):
         self.assertEqual(out['brand']['theme'], 'crescent-rtl')
         self.assertTrue(out['brand']['keepBrandColors'])
         self.assertEqual(self.run_script('localize.py', 'check', o).returncode, 0)
+
+
+class BrowserChecksHelp(unittest.TestCase):
+    def test_help_works_without_playwright(self):
+        for name in ('test_clips.py', 'test_export.py'):
+            f = os.path.join(SKILL, 'scripts', name)
+            code = ("import sys, runpy; sys.modules['playwright'] = None; "
+                    "sys.argv = [sys.argv[1], '--help']; runpy.run_path(sys.argv[0], run_name='__main__')")
+            r = subprocess.run([sys.executable, '-c', code, f], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, name + r.stderr)
+            self.assertIn('Headless', r.stdout, name)

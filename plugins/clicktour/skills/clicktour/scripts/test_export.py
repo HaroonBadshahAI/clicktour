@@ -6,7 +6,15 @@ import base64
 import os
 import pathlib
 import sys
-from playwright.async_api import async_playwright
+
+if __name__ == '__main__' and (len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help')):
+    print(__doc__)
+    sys.exit(0 if len(sys.argv) > 1 else 2)
+
+try:
+    from playwright.async_api import async_playwright
+except ImportError:
+    sys.exit('error: this check needs Playwright and its Chromium browser (see Requirements in the README)')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, '..', 'assets', 'mp4-muxer.js'), 'r', encoding='utf-8') as f:
@@ -51,6 +59,4 @@ async def main(path, cid):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
     asyncio.run(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))

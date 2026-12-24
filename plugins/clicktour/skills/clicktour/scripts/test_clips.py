@@ -7,13 +7,17 @@ import io
 import os
 import pathlib
 import sys
-from playwright.async_api import async_playwright
 from PIL import Image, ImageChops, ImageStat
 
 
 if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'):
     print(__doc__)
     sys.exit(0 if len(sys.argv) > 1 else 2)
+
+try:
+    from playwright.async_api import async_playwright
+except ImportError:
+    sys.exit('error: this check needs Playwright and its Chromium browser (see Requirements in the README)')
 
 SRC = pathlib.Path(sys.argv[1]).resolve().as_uri()
 DEFAULTS = '--defaults' in sys.argv
