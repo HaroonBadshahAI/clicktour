@@ -10,7 +10,8 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, 'skills', 'clicktour')
+PLUGIN = os.path.join(ROOT, 'plugins', 'clicktour')
+SKILL = os.path.join(PLUGIN, 'skills', 'clicktour')
 sys.path.insert(0, os.path.join(SKILL, 'scripts'))
 
 
@@ -21,20 +22,20 @@ def read(*p):
 
 class Publishing(unittest.TestCase):
     def test_command_argument_hint_is_quoted(self):
-        hint = next(l for l in read('commands', 'make-tutorial.md').splitlines() if l.startswith('argument-hint:'))
+        hint = next(l for l in read('plugins', 'clicktour', 'commands', 'make-tutorial.md').splitlines() if l.startswith('argument-hint:'))
         self.assertIn(hint.split(':', 1)[1].strip()[0], '\'"')
 
     def test_every_bundled_font_has_its_licence(self):
         fonts = os.listdir(os.path.join(SKILL, 'assets', 'fonts'))
         families = {re.sub(r'-(latin|arabic)-\d+-\w+\.woff2$', '', f) for f in fonts if f.endswith('.woff2')}
         for fam in sorted(families):
-            text = read('skills', 'clicktour', 'licenses', f'{fam}-OFL.txt')
+            text = read('plugins', 'clicktour', 'skills', 'clicktour', 'licenses', f'{fam}-OFL.txt')
             self.assertIn('Copyright', text, fam)
             self.assertIn('SIL OPEN FONT LICENSE', text, fam)
 
     def test_muxer_carries_its_notice(self):
-        self.assertIn('Copyright (c)', read('skills', 'clicktour', 'licenses', 'mp4-muxer-MIT.txt'))
-        head = read('skills', 'clicktour', 'assets', 'mp4-muxer.js')[:1500]
+        self.assertIn('Copyright (c)', read('plugins', 'clicktour', 'skills', 'clicktour', 'licenses', 'mp4-muxer-MIT.txt'))
+        head = read('plugins', 'clicktour', 'skills', 'clicktour', 'assets', 'mp4-muxer.js')[:1500]
         self.assertIn('Copyright (c)', head)
         self.assertIn('Permission is hereby granted', head)
 
@@ -46,7 +47,7 @@ class Publishing(unittest.TestCase):
         self.assertEqual(big, [])
 
     def test_versions_match(self):
-        a = json.loads(read('.claude-plugin', 'plugin.json'))['version']
+        a = json.loads(read('plugins', 'clicktour', '.claude-plugin', 'plugin.json'))['version']
         b = json.loads(read('.claude-plugin', 'marketplace.json'))['plugins'][0]['version']
         self.assertEqual(a, b)
         self.assertIn('## ' + a, read('CHANGELOG.md'))
@@ -58,7 +59,7 @@ class Directory(unittest.TestCase):
     def test_skill_and_scripts_never_tell_claude_to_install_packages(self):
         import glob
         found = []
-        for f in glob.glob(os.path.join(ROOT, 'skills', '**', '*'), recursive=True) + glob.glob(os.path.join(ROOT, 'commands', '*.md')):
+        for f in glob.glob(os.path.join(PLUGIN, 'skills', '**', '*'), recursive=True) + glob.glob(os.path.join(PLUGIN, 'commands', '*.md')):
             if f.endswith(('.md', '.py')):
                 with open(f, encoding='utf-8') as h:
                     text = h.read()
@@ -73,8 +74,8 @@ class Directory(unittest.TestCase):
         self.assertNotIn('Network: none by the plugin itself', readme)
 
     def test_listing_fields(self):
-        m = json.loads(read('.claude-plugin', 'plugin.json'))
-        self.assertTrue(os.path.isfile(os.path.join(ROOT, m['icon'])))
+        m = json.loads(read('plugins', 'clicktour', '.claude-plugin', 'plugin.json'))
+        self.assertTrue(os.path.isfile(os.path.join(PLUGIN, m['icon'])))
         for k in ('documentationUrl', 'supportUrl', 'privacyPolicyUrl'):
             self.assertTrue(m[k].startswith('https://'), k)
 

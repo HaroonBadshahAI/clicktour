@@ -4,7 +4,7 @@ Maps this plugin to Anthropic's Software Directory Policy and the plugin pre-sub
 | Requirement | Status |
 |---|---|
 | README of 40+ words and a LICENSE | README.md, MIT LICENSE |
-| Manifest: name, description, author, version, license, icon | `.claude-plugin/plugin.json`, icon in `.claude-plugin/` |
+| Manifest: name, description, author, version, license, icon | `plugins/clicktour/.claude-plugin/plugin.json`, icon in the same folder |
 | Valid layout, no symlinks, no system files, folder under size limits | Checked with `claude plugin validate` |
 | Only text, fonts and PNG/JPEG/GIF/WebP files | Yes |
 | No package launchers, hooks, MCP servers or credentials | None used |

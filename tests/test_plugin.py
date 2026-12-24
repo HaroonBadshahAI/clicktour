@@ -2,7 +2,8 @@
 import json, os, re, subprocess, sys, unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SKILL = os.path.join(ROOT, 'skills', 'clicktour')
+PLUGIN = os.path.join(ROOT, 'plugins', 'clicktour')
+SKILL = os.path.join(PLUGIN, 'skills', 'clicktour')
 
 
 def rd(p):
@@ -22,21 +23,21 @@ def load(p):
 
 class Manifest(unittest.TestCase):
     def test_versions_match(self):
-        p = json.loads(load('.claude-plugin/plugin.json'))
+        p = json.loads(load('plugins/clicktour/.claude-plugin/plugin.json'))
         m = json.loads(load('.claude-plugin/marketplace.json'))
         self.assertEqual(p['name'], 'clicktour')
         self.assertEqual(p['version'], m['plugins'][0]['version'])
         self.assertRegex(p['version'], r'^\d+\.\d+\.\d+$')
         self.assertEqual(p['name'], m['plugins'][0]['name'])
-        skill = load('skills/clicktour/SKILL.md')
+        skill = load('plugins/clicktour/skills/clicktour/SKILL.md')
         self.assertIn('version: "%s"' % p['version'], skill.split('---')[1])
 
     def test_changelog_has_version(self):
-        v = json.loads(load('.claude-plugin/plugin.json'))['version']
+        v = json.loads(load('plugins/clicktour/.claude-plugin/plugin.json'))['version']
         self.assertIn('## ' + v, load('CHANGELOG.md'))
 
     def test_required_files(self):
-        for f in ('LICENSE', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', 'PRIVACY.md', 'COMPLIANCE.md', 'SUPPORT.md', '.claude-plugin/icon.png', 'docs/demo-walkthrough.gif'):
+        for f in ('LICENSE', 'README.md', 'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md', 'PRIVACY.md', 'COMPLIANCE.md', 'SUPPORT.md', 'plugins/clicktour/.claude-plugin/icon.png', 'plugins/clicktour/README.md', 'plugins/clicktour/LICENSE', 'docs/demo-walkthrough.gif'):
             self.assertTrue(os.path.exists(os.path.join(ROOT, f)), f)
 
 
@@ -49,6 +50,10 @@ class Readme(unittest.TestCase):
             if not m.startswith('https://'):  # status badges are web images
                 self.assertTrue(os.path.exists(os.path.join(ROOT, m)), m)
         self.assertIn('Example prompts', r)
+
+    def test_plugin_readme_matches_repo_readme(self):
+        heads = lambda t: [l for l in t.splitlines() if l.startswith('## ')]
+        self.assertEqual(heads(load('README.md')), heads(load('plugins/clicktour/README.md')))
 
     def test_binary_files_allowed_types(self):
         ok = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.woff2')
@@ -145,7 +150,7 @@ class Themes(unittest.TestCase):
 
     def test_clip_types_documented(self):
         types = self.c.template_info()['types']
-        docs = load('skills/clicktour/references/clip-types.md')
+        docs = load('plugins/clicktour/skills/clicktour/references/clip-types.md')
         for t in ('form_autofill', 'press_action', 'load_meter', 'modal_sheet', 'otp_unlock', 'search_filter', 'save_confirm',
                   'glass_pulse_chart', 'neon_marquee', 'marker_slash', 'node_bridge', 'proof_drop', 'kinetic_hit'):
             self.assertIn(t, types)
@@ -161,8 +166,8 @@ class Logo(unittest.TestCase):
 
     def test_find_and_crop_on_sample(self):
         import subprocess, sys, tempfile, shutil, json as _j
-        src = os.path.join(ROOT, 'skills', 'clicktour', 'examples', 'acme-tasks')
-        scripts = os.path.join(ROOT, 'skills', 'clicktour', 'scripts')
+        src = os.path.join(SKILL, 'examples', 'acme-tasks')
+        scripts = os.path.join(SKILL, 'scripts')
         with tempfile.TemporaryDirectory() as tmp:
             work = os.path.join(tmp, 'w')
             shutil.copytree(src, work)
@@ -180,13 +185,13 @@ class Logo(unittest.TestCase):
             self.assertNotIn('error', r.stdout.split('clips checked:')[-1].replace('0 error(s)', ''))
 
     def test_template_uses_logo_everywhere(self):
-        t = rd(os.path.join(ROOT, 'skills', 'clicktour', 'assets', 'template.html'))
+        t = rd(os.path.join(SKILL, 'assets', 'template.html'))
         self.assertNotIn('${esc(B.letter)}', t)
         self.assertGreaterEqual(t.count('brandMark(B)'), 6)
 
     def test_icon(self):
         from PIL import Image
-        with Image.open(os.path.join(ROOT, '.claude-plugin', 'icon.png')) as im:
+        with Image.open(os.path.join(PLUGIN, '.claude-plugin', 'icon.png')) as im:
             self.assertEqual(im.size, (512, 512))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'docs', 'index.html')))
 

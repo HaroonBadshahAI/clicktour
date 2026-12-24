@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased
+- Repository: the plugin now lives in `plugins/clicktour/` with its own README and LICENSE; the marketplace at the repository root points to it. Install commands are unchanged. Docs, tests and demo images stay at the root, outside the plugin.
+- Changed: the player's page helpers are named `qs` and `qsa`; publishing notes describe steps in words.
 ## 1.3.1
 - Fixed: the `make-tutorial` command's `argument-hint` is quoted, so its frontmatter loads and `claude plugin validate` passes.
 - Added: licence texts for the bundled fonts and mp4-muxer in `skills/clicktour/licenses/`; generated pages carry the notices.
