@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "clicktour",
-      "source": "./",
+      "source": "./plugins/clicktour",
       "description": "Animated click-by-click tutorials from screenshots.",
       "category": "video",
       "tags": [

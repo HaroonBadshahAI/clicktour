@@ -36,7 +36,7 @@ Pick a mood with one setting (`"theme"` in the project's `brand`). Six presets, 
 
 ![Thirteen new clips: form fill, press, load meter, dialog, passcode, search filter, save, chart, marquee, marker slash, node bridge, proof drop and kinetic word](docs/new-clips.jpg)
 
-Details: `skills/clicktour/references/themes-and-captions.md`.
+Details: `plugins/clicktour/skills/clicktour/references/themes-and-captions.md`.
 
 ## Install
 
@@ -47,7 +47,7 @@ Details: `skills/clicktour/references/themes-and-captions.md`.
 
 Then run `/clicktour:make-tutorial ./screenshots`, or just ask for a tutorial from your screenshots.
 
-To try it from a local copy first: `git clone https://github.com/HaroonBadshahAI/clicktour`, then `claude --plugin-dir ./clicktour`.
+To try it from a local copy first: `git clone https://github.com/HaroonBadshahAI/clicktour`, then `claude --plugin-dir ./clicktour/plugins/clicktour`.
 
 ## Example prompts
 1. "Here are 6 screenshots of our app's signup flow. Make a click-by-click tutorial from these screenshots."
@@ -83,7 +83,7 @@ You install these yourself; the plugin never installs anything.
 | Rendered MP4/MOV clips and stills (optional) | `pip install playwright`, then `playwright install chromium`, and the `ffmpeg` program |
 | Voice-over (optional) | `pip install kokoro-onnx soundfile`, and `ffmpeg` |
 
-- Check your setup: `python3 skills/clicktour/scripts/check_env.py`
+- Check your setup: `python3 plugins/clicktour/skills/clicktour/scripts/check_env.py`
 - MP4 export inside the player needs desktop Chrome or Edge (or Chrome on Android). Other browsers can still play, scrub and edit.
 
 ## Without a shell
