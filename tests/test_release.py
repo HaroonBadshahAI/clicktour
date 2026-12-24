@@ -98,6 +98,23 @@ class Directory(unittest.TestCase):
                 voiceover.fetch(src.as_uri(), tampered, good)
 
 
+class LiteEdition(unittest.TestCase):
+    """The directory edition may hold only text and images while the organization is not Verified."""
+
+    def test_only_allowed_files_and_same_version(self):
+        lite = pathlib.Path(ROOT, 'plugins', 'clicktour-lite')
+        total = 0
+        for f in (p for p in lite.rglob('*') if p.is_file()):
+            if f.suffix == '.png':
+                continue
+            self.assertTrue(f.suffix in ('.md', '.json') or f.name == 'LICENSE', f)
+            total += len(f.read_text(encoding='utf-8').encode())
+        self.assertLess(total, 500 * 1024)
+        v = json.loads(read('plugins', 'clicktour', '.claude-plugin', 'plugin.json'))['version']
+        self.assertEqual(json.loads(read('plugins', 'clicktour-lite', '.claude-plugin', 'plugin.json'))['version'], v)
+        self.assertIn('version: "%s"' % v, read('plugins', 'clicktour-lite', 'skills', 'clicktour', 'SKILL.md'))
+
+
 def png(w, h):
     from PIL import Image
     b = io.BytesIO()

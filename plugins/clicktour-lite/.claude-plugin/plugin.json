@@ -1,0 +1,23 @@
+{
+  "name": "clicktour",
+  "version": "1.3.1",
+  "description": "Turn app screenshots into an animated click-by-click tutorial page with zoom, cursor, numbered highlights and captions.",
+  "author": {
+    "name": "haroonbuilds"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tutorial",
+    "screenshots",
+    "walkthrough",
+    "onboarding",
+    "how-to"
+  ],
+  "homepage": "https://github.com/HaroonBadshahAI/clicktour",
+  "repository": "https://github.com/HaroonBadshahAI/clicktour",
+  "displayName": "Clicktour",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/HaroonBadshahAI/clicktour#readme",
+  "supportUrl": "https://github.com/HaroonBadshahAI/clicktour/issues",
+  "privacyPolicyUrl": "https://github.com/HaroonBadshahAI/clicktour/blob/main/PRIVACY.md"
+}
