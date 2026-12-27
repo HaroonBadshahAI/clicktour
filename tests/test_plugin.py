@@ -1,5 +1,5 @@
 """Structure and sample checks for the plugin. Run: python3 -m unittest discover -s tests"""
-import json, os, re, subprocess, sys, unittest
+import json, os, re, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PLUGIN = os.path.join(ROOT, 'plugins', 'clicktour')
@@ -103,6 +103,24 @@ class Sample(unittest.TestCase):
         r = self.run_script('scripts/validate.py', 'examples/acme-tasks/project.json')
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('0 error(s)', r.stdout)
+
+    def test_check_focus_view_draws_images_without_tesseract(self):
+        with tempfile.TemporaryDirectory() as out:
+            r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', 'check_focus.py'),
+                                os.path.join(SKILL, 'examples', 'acme-tasks', 'project.json'), '--view', '--out', out],
+                               capture_output=True, text=True, env={**os.environ, 'PATH': ''})
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue([f for f in os.listdir(out) if f.endswith('.check.png')])
+
+    def test_missing_tesseract_is_not_an_error(self):
+        sample = os.path.join(SKILL, 'examples', 'acme-tasks')
+        with tempfile.TemporaryDirectory() as out:
+            for cmd in (['ui_map.py', os.path.join(sample, 'img', 'board.png'), '--out', os.path.join(out, 's.json')],
+                        ['check_focus.py', os.path.join(sample, 'project.json'), '--out', out]):
+                r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', cmd[0]), *cmd[1:]],
+                                   capture_output=True, text=True, env={**os.environ, 'PATH': ''})
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn('not installed', r.stdout)
 
     def test_scripts_compile(self):
         for fn in os.listdir(os.path.join(SKILL, 'scripts')):

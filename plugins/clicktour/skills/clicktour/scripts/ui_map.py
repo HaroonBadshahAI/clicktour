@@ -223,7 +223,9 @@ def main():
     ap.add_argument('--overlay', help='folder for <name>.map.png images with the ids drawn on')
     a = ap.parse_args()
     if not shutil.which('tesseract'):
-        sys.exit('tesseract is not installed. Without it, read boxes from `sheet.py grid` and check them with check_focus.py --view.')
+        print('note: Tesseract (optional) is not installed, so no screen map was written. Read the boxes from '
+              '`sheet.py grid`, then check them with check_focus.py.')
+        return
     screens = []
     for p in a.images:
         name = os.path.splitext(os.path.basename(p))[0]

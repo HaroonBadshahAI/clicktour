@@ -1,5 +1,9 @@
 # Changelog
 ## Unreleased
+- Changed: without Tesseract, `ui_map.py` and `check_focus.py` print a note and carry on instead of stopping with an error.
+- Added: `check_focus.py --view` draws the check images without `tesseract` (a script message pointed to it, but it did not exist).
+- Fixed: the text check wrote to `/tmp`, which may not exist on Windows.
+- Docs: Windows forms of the `python3` and `playwright install` commands, and where to run the voice-over scripts from.
 - Repository: the plugin now lives in `plugins/clicktour/` with its own README and LICENSE; the marketplace at the repository root points to it. Install commands are unchanged. Docs, tests and demo images stay at the root, outside the plugin.
 - Changed: the player's page helpers are named `qs` and `qsa`; publishing notes describe steps in words.
 ## 1.3.1

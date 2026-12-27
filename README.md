@@ -73,8 +73,12 @@ It is a deterministic renderer, not a generative model: it never creates images 
 - **English voice-over:** put a line in each clip's `narration` (or ask Claude to write them from the screens), then `python3 scripts/voiceover.py project.json --video tutorial.mp4` (packages and the one-time download are listed above). Voices: `am_michael`, `am_adam`, `bm_george` (male), `af_heart`, `bf_emma` (female). The voice (about 350 MB) downloads once and runs on your machine. Listen once for names and numbers.
 - **Arabic captions and layout:** `localize.py extract` lists every on-screen line, Claude translates them, `localize.py apply` writes the project with the right-to-left `crescent-rtl` theme. Your logo and colours stay. There is no Arabic voice-over.
 
+Run `scripts/...` commands from the `plugins/clicktour/skills/clicktour` folder.
+
 ## Requirements
 You install these yourself; the plugin never installs anything.
+
+**On Windows:** type `python` instead of `python3`, and `python -m playwright install chromium` if `playwright` is not found.
 
 | Needed for | Packages |
 |---|---|

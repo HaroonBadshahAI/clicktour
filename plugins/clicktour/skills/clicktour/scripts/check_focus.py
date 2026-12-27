@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every highlight box in project.json really sits on the element its label talks about.
 
-  check_focus.py project.json [--out DIR] [--strict]
+  check_focus.py project.json [--out DIR] [--strict] [--view]
 
 For each ui_walk step with a `focus` box this
   1. reads the text inside the box with Tesseract (OCR),
@@ -14,7 +14,8 @@ and are not text-checked: they need an `evidence` line (what in the shot shows i
 Results: OK, WARN (text differs or box empty), FAIL (target text not found in the box). Exit code 1 on FAIL with --strict.
 `"kind": "region"` marks a step that highlights an area (a sidebar, a list), not one control: the box contents are printed, not matched.
 Optional step fields used here (the template ignores them): target, kind, state, evidence.
-Needs the `tesseract` command, Pillow, numpy."""
+`--view` only draws the check images (no text check), and is used automatically when Tesseract is not installed.
+Needs Pillow; the text check also needs the `tesseract` command."""
 import argparse
 import difflib
 import json
@@ -23,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageDraw
 
@@ -38,7 +40,7 @@ def ocr(img):
     if min(img.size) < 60:
         k = 3
         img = img.resize((img.width * k, img.height * k), Image.LANCZOS)
-    tmp = '/tmp/_cf_crop.png'
+    tmp = os.path.join(tempfile.gettempdir(), '_cf_crop.png')
     img.save(tmp)
     best = ''
     for psm in ('7', '6', '11'):
@@ -68,9 +70,13 @@ def main():
     ap.add_argument('project')
     ap.add_argument('--out', default='check')
     ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--view', action='store_true', help='only draw the check images; no Tesseract needed')
     a = ap.parse_args()
-    if not shutil.which('tesseract'):
-        sys.exit('tesseract is not installed: check the boxes by eye on the check images only (run with it installed for the text test).')
+    if not a.view and not shutil.which('tesseract'):
+        if a.strict:
+            sys.exit('error: --strict needs the text check, which needs Tesseract. Install it or drop --strict.')
+        print('note: Tesseract (optional) is not installed, so only the check images are drawn.')
+        a.view = True
     base = os.path.dirname(os.path.abspath(a.project))
     with open(a.project, encoding='utf-8') as f:
         prj = json.load(f)
@@ -97,7 +103,7 @@ def main():
                 canvases[path] = Image.open(path).convert('RGB')
             im = canvases[path]
             f = s.get('focus')
-            if not f:
+            if not f or a.view:
                 continue
             x, y, w, h = (int(f[k]) for k in ('x', 'y', 'w', 'h'))
             crop = im.crop((max(0, x - 2), max(0, y - 2), min(im.width, x + w + 2), min(im.height, y + h + 2)))
@@ -140,6 +146,8 @@ def main():
             out = os.path.join(a.out, f'{c["id"]}_{n}.check.png')
             ov.save(out)
             print(f'      image: {out}')
+    if a.view:
+        print('\nText not checked: look at each image and confirm every number sits on its control.')
     print(f'\n{counts["OK"]} ok, {counts["WARN"]} warning(s), {counts["FAIL"]} fail(s)')
     sys.exit(1 if (counts['FAIL'] and a.strict) else 0)
 
