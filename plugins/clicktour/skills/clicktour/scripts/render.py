@@ -137,6 +137,8 @@ def split_zips(out, limit_mb, name):
     files = sorted(f for f in os.listdir(out) if f.endswith(('.mp4', '.mov', '.txt')) and '.tmp.' not in f)
     readme = [f for f in files if f.endswith('.txt')]
     clips = sorted((f for f in files if not f.endswith('.txt')), key=lambda f: -os.path.getsize(os.path.join(out, f)))
+    if not clips:
+        sys.exit('error: no .mp4 or .mov clips in ' + out + '. Render them first, then run --zip on the same folder.')
     bins = []
     for f in clips:  # first-fit decreasing
         sz = os.path.getsize(os.path.join(out, f))

@@ -1,5 +1,5 @@
 """Structure and sample checks for the plugin. Run: python3 -m unittest discover -s tests"""
-import json, os, re, subprocess, sys, tempfile, unittest
+import json, os, re, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PLUGIN = os.path.join(ROOT, 'plugins', 'clicktour')
@@ -122,6 +122,18 @@ class Sample(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertIn('not installed', r.stdout)
 
+    @unittest.skipUnless(shutil.which('tesseract'), 'tesseract not installed')
+    def test_text_check_with_tesseract(self):
+        sample = os.path.join(SKILL, 'examples', 'acme-tasks')
+        with tempfile.TemporaryDirectory() as out:
+            for cmd in (['ui_map.py', os.path.join(sample, 'img', 'board.png'), '--out', os.path.join(out, 's.json')],
+                        ['check_focus.py', os.path.join(sample, 'project.json'), '--out', out, '--strict']):
+                r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', cmd[0]), *cmd[1:]],
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            with open(os.path.join(out, 's.json'), encoding='utf-8') as f:
+                self.assertIn('New task', f.read())
+
     def test_scripts_compile(self):
         for fn in os.listdir(os.path.join(SKILL, 'scripts')):
             if fn.endswith('.py'):
@@ -222,6 +234,12 @@ class VoiceAndLocalize(unittest.TestCase):
         r = self.run_script('voiceover.py', 'examples/acme-tasks/project.json', '--check')
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('lines', r.stdout)
+
+    def test_localize_finds_text_in_nested_lists(self):
+        sys.path.insert(0, os.path.join(SKILL, 'scripts'))
+        from localize import walk
+        clip = {'props': {'items': [['monitor', 'One board']], 'tiles': [{'icon': 'bolt', 'name': 'Fast'}]}}
+        self.assertEqual(sorted(v for _, _, v in walk(clip)), ['Fast', 'One board'])
 
     def test_localize_roundtrip(self):
         import tempfile

@@ -1,5 +1,12 @@
 # Changelog
 ## Unreleased
+- Fixed: in right-to-left walkthroughs the source tag overlapped the step number.
+- Added: code of conduct, pull request template, and a CI test of the Tesseract text check.
+- Changed: COMPLIANCE.md records that the text-to-speech voice-over conflicts with directory policy 4B.
+- Fixed: the Arabic version left recap items, feature tile names and timeline times in English while `localize.py check` passed.
+- Fixed: in right-to-left walkthroughs the section label and title ran together.
+- Fixed: `render.py --zip` on a folder with no clips did nothing without saying so.
+- Docs: Tesseract install command for Windows; voice-over components listed in THIRD-PARTY.md.
 - Changed: without Tesseract, `ui_map.py` and `check_focus.py` print a note and carry on instead of stopping with an error.
 - Added: `check_focus.py --view` draws the check images without `tesseract` (a script message pointed to it, but it did not exist).
 - Fixed: the text check wrote to `/tmp`, which may not exist on Windows.

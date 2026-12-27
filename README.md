@@ -6,7 +6,7 @@
 
 Turn app screenshots into an animated, click-by-click tutorial. No script and no screen recording needed. Claude studies each screen, works out the steps from what is visible, and builds scenes with zoom, a cursor, numbered highlights and captions.
 
-**You get:** one self-contained HTML player that works offline on desktop and phone, with in-browser 1080p MP4 export. Optional extras: rendered MP4/MOV clips for your video editor an **English voice-over** (male or female, added offline with `voiceover.py`), and an **Arabic / right-to-left version** (captions and layout converted with `localize.py`).
+**You get:** one self-contained HTML player that works offline on desktop and phone, with in-browser 1080p MP4 export. Optional extras: rendered MP4/MOV clips for your video editor, an **English voice-over** (male or female, added offline with `voiceover.py`), and an **Arabic / right-to-left version** (captions and layout converted with `localize.py`).
 
 ## Real output
 
@@ -78,7 +78,7 @@ Run `scripts/...` commands from the `plugins/clicktour/skills/clicktour` folder.
 ## Requirements
 You install these yourself; the plugin never installs anything.
 
-**On Windows:** type `python` instead of `python3`, and `python -m playwright install chromium` if `playwright` is not found.
+**On Windows:** install `tesseract` with `winget install --id tesseract-ocr.tesseract` (then add its folder to `PATH` if it is not found), type `python` instead of `python3`, and `python -m playwright install chromium` if `playwright` is not found.
 
 | Needed for | Packages |
 |---|---|

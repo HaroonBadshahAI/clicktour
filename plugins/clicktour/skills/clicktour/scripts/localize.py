@@ -19,7 +19,7 @@ from _common import load_project, write_text
 
 # Properties that hold text people read. Everything else (ids, paths, colours, enum values, evidence notes) is left alone.
 TEXT_KEYS = {'kicker', 'title', 'headline', 'sub', 'label', 'labelA', 'labelB', 'caption', 'credit', 'lead', 'lines',
-             'items', 'chips', 'text', 'body', 'desc', 'slots', 'accent'}
+             'items', 'chips', 'text', 'body', 'desc', 'slots', 'accent', 'name', 'time'}
 RTL_THEME = 'crescent-rtl'
 LETTER = re.compile(r'[A-Za-z]')
 ARABIC = re.compile(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]')
@@ -39,10 +39,17 @@ def walk(node, path=()):
             if isinstance(v, str):
                 if translatable(k, v):
                     yield path + (k,), k, v
-            elif isinstance(v, list) and k in TEXT_KEYS and all(isinstance(x, str) for x in v):
+            elif isinstance(v, list) and k in TEXT_KEYS:
                 for i, x in enumerate(v):
-                    if translatable(k, x):
-                        yield path + (k, i), k, x
+                    if isinstance(x, str):
+                        if translatable(k, x):
+                            yield path + (k, i), k, x
+                    elif isinstance(x, list):  # recap items are [icon, text] pairs
+                        for j, y in enumerate(x):
+                            if translatable(k, y):
+                                yield path + (k, i, j), k, y
+                    else:
+                        yield from walk(x, path + (k, i))
             else:
                 yield from walk(v, path + (k,))
     elif isinstance(node, list):
