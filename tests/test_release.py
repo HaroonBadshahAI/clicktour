@@ -40,7 +40,7 @@ class Publishing(unittest.TestCase):
         self.assertIn('Permission is hereby granted', head)
 
     def test_no_text_file_over_256_kib(self):
-        files = subprocess.check_output(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, text=True).split('\n')
+        files = subprocess.check_output(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, text=True, encoding='utf-8', errors='replace').split('\n')
         media = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.woff2')
         big = [f for f in files if f and not f.lower().endswith(media) and os.path.isfile(os.path.join(ROOT, f))
                and os.path.getsize(os.path.join(ROOT, f)) > 256 * 1024]

@@ -97,7 +97,7 @@ class Skill(unittest.TestCase):
 
 class Sample(unittest.TestCase):
     def run_script(self, *a):
-        return subprocess.run([sys.executable, *a], cwd=SKILL, capture_output=True, text=True)
+        return subprocess.run([sys.executable, *a], cwd=SKILL, capture_output=True, text=True, encoding='utf-8', errors='replace')
 
     def test_validate_sample(self):
         r = self.run_script('scripts/validate.py', 'examples/acme-tasks/project.json')
@@ -108,7 +108,7 @@ class Sample(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', 'check_focus.py'),
                                 os.path.join(SKILL, 'examples', 'acme-tasks', 'project.json'), '--view', '--out', out],
-                               capture_output=True, text=True, env={**os.environ, 'PATH': ''})
+                               capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PATH': ''})
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue([f for f in os.listdir(out) if f.endswith('.check.png')])
 
@@ -118,7 +118,7 @@ class Sample(unittest.TestCase):
             for cmd in (['ui_map.py', os.path.join(sample, 'img', 'board.png'), '--out', os.path.join(out, 's.json')],
                         ['check_focus.py', os.path.join(sample, 'project.json'), '--out', out]):
                 r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', cmd[0]), *cmd[1:]],
-                                   capture_output=True, text=True, env={**os.environ, 'PATH': ''})
+                                   capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PATH': ''})
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertIn('not installed', r.stdout)
 
@@ -129,10 +129,19 @@ class Sample(unittest.TestCase):
             for cmd in (['ui_map.py', os.path.join(sample, 'img', 'board.png'), '--out', os.path.join(out, 's.json')],
                         ['check_focus.py', os.path.join(sample, 'project.json'), '--out', out, '--strict']):
                 r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', cmd[0]), *cmd[1:]],
-                                   capture_output=True, text=True)
+                                   capture_output=True, text=True, encoding='utf-8', errors='replace')
                 self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             with open(os.path.join(out, 's.json'), encoding='utf-8') as f:
                 self.assertIn('New task', f.read())
+
+    def test_non_latin_paths_and_wildcards_work_on_a_windows_console(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = os.path.join(tmp, 'my app مشروع')
+            shutil.copytree(os.path.join(SKILL, 'examples', 'acme-tasks', 'img'), d)
+            r = subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', 'sheet.py'), 'contact',
+                                os.path.join(d, 'sheet.out.png'), os.path.join(d, '*.png')],
+                               capture_output=True, env={**os.environ, 'PYTHONIOENCODING': 'cp1252'})
+            self.assertEqual(r.returncode, 0, r.stderr.decode('utf-8', 'replace'))
 
     def test_scripts_compile(self):
         for fn in os.listdir(os.path.join(SKILL, 'scripts')):
@@ -203,15 +212,15 @@ class Logo(unittest.TestCase):
             shutil.copytree(src, work)
             shot = os.path.join(work, 'img', 'board.png')
             out = subprocess.run([sys.executable, os.path.join(scripts, 'logo.py'), 'find', shot, '--out', os.path.join(tmp, 'c.png')],
-                                 capture_output=True, text=True, check=True).stdout
+                                 capture_output=True, text=True, encoding='utf-8', errors='replace', check=True).stdout
             self.assertIn('16,22,30,30', out)
             proj = os.path.join(work, 'project.json')
             subprocess.run([sys.executable, os.path.join(scripts, 'logo.py'), 'crop', shot, '--box', '16,22,30,30',
-                            '--out', os.path.join(work, 'img', 'logo2.png'), '--write', proj], capture_output=True, text=True, check=True)
+                            '--out', os.path.join(work, 'img', 'logo2.png'), '--write', proj], capture_output=True, text=True, encoding='utf-8', errors='replace', check=True)
             brand = jl(proj)['brand']
             self.assertEqual(brand['logo'], 'img/logo2.png')
             self.assertEqual(brand['accentFrom'], 'logo')
-            r = subprocess.run([sys.executable, os.path.join(scripts, 'validate.py'), proj], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, os.path.join(scripts, 'validate.py'), proj], capture_output=True, text=True, encoding='utf-8', errors='replace')
             self.assertNotIn('error', r.stdout.split('clips checked:')[-1].replace('0 error(s)', ''))
 
     def test_template_uses_logo_everywhere(self):
@@ -228,7 +237,7 @@ class Logo(unittest.TestCase):
 
 class VoiceAndLocalize(unittest.TestCase):
     def run_script(self, *args):
-        return subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', *args[:1])] + list(args[1:]), capture_output=True, text=True, cwd=SKILL)
+        return subprocess.run([sys.executable, os.path.join(SKILL, 'scripts', *args[:1])] + list(args[1:]), capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=SKILL)
 
     def test_voiceover_check_runs_without_models(self):
         r = self.run_script('voiceover.py', 'examples/acme-tasks/project.json', '--check')
@@ -265,6 +274,6 @@ class BrowserChecksHelp(unittest.TestCase):
             f = os.path.join(SKILL, 'scripts', name)
             code = ("import sys, runpy; sys.modules['playwright'] = None; "
                     "sys.argv = [sys.argv[1], '--help']; runpy.run_path(sys.argv[0], run_name='__main__')")
-            r = subprocess.run([sys.executable, '-c', code, f], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, '-c', code, f], capture_output=True, text=True, encoding='utf-8', errors='replace')
             self.assertEqual(r.returncode, 0, name + r.stderr)
             self.assertIn('Headless', r.stdout, name)

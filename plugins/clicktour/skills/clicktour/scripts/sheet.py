@@ -3,6 +3,7 @@
   sheet.py grid out.png a.png [b.png c.png d.png]   pixel grid (original coordinates) over up to 4 screenshots, 2x2 sheet,
                                                      used to read focus rectangles
   sheet.py contact out.png f1.png f2.png ...          contact sheet of rendered stills (2 columns, 16:9 cells)"""
+import _common  # noqa: F401  (console encoding and wildcards)
 import sys
 from PIL import Image, ImageDraw
 

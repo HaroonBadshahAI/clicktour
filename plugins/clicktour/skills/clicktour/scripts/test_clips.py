@@ -2,6 +2,9 @@
 Steps each clip through its timeline and checks: no script errors, no NaN styles, visible content, nothing outside the frame.
 --defaults replaces the project with one clip of every template type (default props) to test the template engine itself.
 Needs Playwright + Pillow. Prints PASS/FAIL per clip; exit code 1 if any FAIL."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _common  # noqa: F401  (console encoding and wildcards)
 import asyncio
 import io
 import os

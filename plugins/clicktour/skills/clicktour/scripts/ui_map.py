@@ -12,6 +12,7 @@ The agent fills in what OCR cannot know: `kind` (button | input | toggle | check
 text), `state` (on/off, selected, filled, disabled, empty) and which elements the screen is for. Controls with no
 text (toggle switches, icon buttons) are not found by OCR: add them by hand with "manual": true and a box from the
 grid sheet. Needs the `tesseract` command and Pillow + numpy. Every box is in the ORIGINAL image's pixels."""
+import _common  # noqa: F401  (console encoding and wildcards)
 import argparse
 import csv
 import io
@@ -31,7 +32,7 @@ MIN_CONF = 35
 
 
 def _tsv(path):
-    r = subprocess.run(['tesseract', path, 'stdout', '--psm', '11', 'tsv'], capture_output=True, text=True)
+    r = subprocess.run(['tesseract', path, 'stdout', '--psm', '11', 'tsv'], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if r.returncode != 0:
         sys.exit('tesseract failed: ' + r.stderr.strip()[:300])
     words = []
@@ -97,7 +98,7 @@ def fill_words(path):
         bw = cv2.copyMakeBorder(bw, 24, 24, 24, 24, cv2.BORDER_CONSTANT, value=255)
         tmp = os.path.join(tempfile.gettempdir(), '_ui_map_fill.png')
         cv2.imwrite(tmp, bw)
-        r = subprocess.run(['tesseract', tmp, 'stdout', '--psm', '7', 'tsv'], capture_output=True, text=True)
+        r = subprocess.run(['tesseract', tmp, 'stdout', '--psm', '7', 'tsv'], capture_output=True, text=True, encoding='utf-8', errors='replace')
         ws = []
         for row in csv.DictReader(io.StringIO(r.stdout), delimiter='\t', quoting=csv.QUOTE_NONE):
             t = (row.get('text') or '').strip()

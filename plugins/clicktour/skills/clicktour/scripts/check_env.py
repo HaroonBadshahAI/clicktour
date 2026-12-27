@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Report which optional tools are available and which modes (Full / Light) you can use."""
+import _common  # noqa: F401  (console encoding and wildcards)
 import importlib, shutil, sys
 
 def mod(n):

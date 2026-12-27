@@ -10,6 +10,7 @@ Lists the regions whose pixels differ, largest first, in the ORIGINAL pixels of 
 If nothing differs, the shots are the same state: do not invent an action between them. If almost everything
 differs, it is a new screen: describe the navigation (tab, menu, link) that leads there, from what you can see.
 Needs Pillow + numpy. Images of different sizes are compared after resizing `after` to `before` (reported)."""
+import _common  # noqa: F401  (console encoding and wildcards)
 import argparse
 import json
 import sys

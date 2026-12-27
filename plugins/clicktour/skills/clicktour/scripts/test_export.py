@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Headless check of the Export MP4 dialog: python3 test_export.py preview.html [clip_id] -> writes test_out.mp4
 (serves the bundled mp4-muxer instead of the CDN copy)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _common  # noqa: F401  (console encoding and wildcards)
 import asyncio
 import base64
 import os

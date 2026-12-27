@@ -1,10 +1,27 @@
 """Helpers shared by the scripts: UTF-8 project files, atomic saves, screenshot and font embedding."""
 import base64
+import glob
 import io
 import json
 import os
 import re
+import sys
 import tempfile
+
+
+def _windows_console():
+    """Every script imports this module: never crash on printing a non-Latin path, and expand *.png where the shell does not."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='replace')
+    args = []
+    for a in sys.argv[1:]:
+        found = sorted(glob.glob(a)) if glob.has_magic(a) and not os.path.exists(a) else []
+        args += found or [a]
+    sys.argv[1:] = args
+
+
+_windows_console()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, '..', 'assets')

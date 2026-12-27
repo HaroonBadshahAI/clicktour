@@ -1,5 +1,9 @@
 # Changelog
 ## Unreleased
+- Fixed: with Tesseract installed, non-Latin text could crash the screen reading on Windows.
+- Fixed: the opening lines were cut off and not mirrored in the Arabic version.
+- Fixed: scripts crashed on Windows when a folder name or message had non-Latin text.
+- Fixed: `*.png` arguments failed in PowerShell and cmd.
 - Fixed: in right-to-left walkthroughs the source tag overlapped the step number.
 - Added: code of conduct, pull request template, and a test of the Tesseract text check (runs only where Tesseract is installed).
 - Changed: COMPLIANCE.md records that the text-to-speech voice-over conflicts with directory policy 4B.

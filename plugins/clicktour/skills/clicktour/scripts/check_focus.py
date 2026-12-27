@@ -16,6 +16,7 @@ Results: OK, WARN (text differs or box empty), FAIL (target text not found in th
 Optional step fields used here (the template ignores them): target, kind, state, evidence.
 `--view` only draws the check images (no text check), and is used automatically when Tesseract is not installed.
 Needs Pillow; the text check also needs the `tesseract` command."""
+import _common  # noqa: F401  (console encoding and wildcards)
 import argparse
 import difflib
 import json
@@ -44,7 +45,7 @@ def ocr(img):
     img.save(tmp)
     best = ''
     for psm in ('7', '6', '11'):
-        r = subprocess.run(['tesseract', tmp, 'stdout', '--psm', psm], capture_output=True, text=True)
+        r = subprocess.run(['tesseract', tmp, 'stdout', '--psm', psm], capture_output=True, text=True, encoding='utf-8', errors='replace')
         t = ' '.join(r.stdout.split())
         if len(t) > len(best):
             best = t
