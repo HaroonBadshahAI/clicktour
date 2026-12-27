@@ -1,7 +1,7 @@
 # Changelog
 ## Unreleased
 - Fixed: in right-to-left walkthroughs the source tag overlapped the step number.
-- Added: code of conduct, pull request template, and a CI test of the Tesseract text check.
+- Added: code of conduct, pull request template, and a test of the Tesseract text check (runs only where Tesseract is installed).
 - Changed: COMPLIANCE.md records that the text-to-speech voice-over conflicts with directory policy 4B.
 - Fixed: the Arabic version left recap items, feature tile names and timeline times in English while `localize.py check` passed.
 - Fixed: in right-to-left walkthroughs the section label and title ran together.
