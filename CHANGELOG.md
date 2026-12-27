@@ -1,5 +1,5 @@
 # Changelog
-## Unreleased
+## 1.3.2
 - Fixed: with Tesseract installed, non-Latin text could crash the screen reading on Windows.
 - Fixed: the opening lines were cut off and not mirrored in the Arabic version.
 - Fixed: scripts crashed on Windows when a folder name or message had non-Latin text.
